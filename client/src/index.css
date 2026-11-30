@@ -704,3 +704,10 @@ html.a11y-mark-links a {
 [dir='rtl'] .fc-card { --h-arrow-shift: -4px; }
 .site-v2 .fc-card:focus-visible { outline: 3px solid var(--h-accent); outline-offset: 3px; border-radius: 24px; }
 @media (prefers-reduced-motion: reduce) { .fc-card, .fc-card img { transition: none; } }
+
+/* Terms page: sections that anchors can land on, and the refund table. */
+.site-v2 .terms-section { scroll-margin-top: 6rem; }
+.site-v2 .terms-table { width: 100%; min-width: 26rem; border-collapse: collapse; font-size: 1rem; }
+.site-v2 .terms-table th, .site-v2 .terms-table td { padding: 0.7rem 0.9rem; text-align: start; border: 1px solid var(--h-line); vertical-align: top; }
+.site-v2 .terms-table th { background: var(--h-ground); font-weight: 700; color: var(--h-ink); }
+.site-v2 .terms-table td:last-child { font-weight: 600; white-space: nowrap; }
