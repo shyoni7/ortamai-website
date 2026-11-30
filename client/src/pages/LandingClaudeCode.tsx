@@ -17,7 +17,6 @@ import '@/styles/landing.css';
  */
 
 const COHORT = {
-  number: 13,
   startDate: '10.1.2027',
   day: 'ימי ראשון',
   hours: '17:00 עד 20:45',
@@ -30,13 +29,20 @@ const COHORT = {
 
 const CLIENTS = ['בנק לאומי', 'ההסתדרות', 'כלל ביטוח', 'המכון למנהיגות'];
 
+/** The syllabus chapters, by session. Topics only: no promise of a specific deliverable. */
 const SESSIONS = [
-  { title: 'מתחילים מאפס', build: 'דף נחיתה אישי ראשון' },
-  { title: 'שיטת העבודה: לתכנן, לבנות, לתקן', build: 'אתר מלא עם כמה עמודים, שמור ב-GitHub' },
-  { title: 'עולים לאוויר', build: 'אפליקציה עם נתונים אמיתיים, בכתובת משלכם' },
-  { title: 'חיבורים ואוטומציות לעסק', build: 'אוטומציה לתהליך אמיתי מהעבודה שלכם' },
-  { title: 'רמת המקצוענים', build: 'אפיון ותחילת הבנייה של פרויקט הגמר' },
-  { title: 'פרויקט גמר', build: 'פרויקט אישי שעובד באוויר' },
+  'מתחילים מאפס: Claude Code על המחשב שלכם',
+  'שיטת העבודה: לתכנן, לבנות, לתקן',
+  'עולים לאוויר: מאתר לאפליקציה אמיתית',
+  'חיבורים ואוטומציות לעסק',
+  'רמת המקצוענים',
+  'פרויקט גמר: מרעיון למוצר באוויר',
+];
+
+const METHOD = [
+  { title: 'עובדים בשלבים', body: 'מפרקים כל מערכת לצעדים קטנים: מתכננים, בונים חלק, בודקים שהוא עובד, וממשיכים לחלק הבא.' },
+  { title: 'עובדים מסודר', body: 'שומרים גרסאות, מתעדים החלטות ויודעים בכל רגע מה נבנה ומה נשאר.' },
+  { title: 'דואגים לקוד מאובטח', body: 'לומדים לבדוק את מה שה-AI כתב, ולשמור על סיסמאות, הרשאות ומידע של לקוחות.' },
 ];
 
 const FAQ = [
@@ -45,8 +51,8 @@ const FAQ = [
     a: 'כן. הקורס מתחיל מאפס מוחלט: התקנה, הטרמינל והפקודות שבאמת צריך. הוא נבנה למי שלא כתב שורת קוד, ועובדים בו בעברית פשוטה מול ה-AI.',
   },
   {
-    q: 'מה בדיוק בונים בקורס?',
-    a: 'בכל מפגש בונים משהו שעובד: דף נחיתה, אתר מלא, אפליקציה עם נתונים אמיתיים ואוטומציה לתהליך מהעבודה. בשני המפגשים האחרונים כל משתתף בונה פרויקט גמר משלו ומעלה אותו לאוויר.',
+    q: 'זה קורס מעשי או הרצאות?',
+    a: 'מעשי. בכל מפגש עובדים על המחשב ויוצרים תוצרים חיים ועובדים, לאורך כל הקורס. בסוף כל משתתף בונה פרויקט גמר משלו.',
   },
   {
     q: 'איך עובדת ההתחייבות "לא בנית, לא שילמת"?',
@@ -54,7 +60,7 @@ const FAQ = [
   },
   {
     q: 'מתי ואיפה הקורס מתקיים?',
-    a: `מחזור ${COHORT.number} נפתח ב-${COHORT.startDate}. 6 מפגשים, ${COHORT.day}, ${COHORT.hours}, בכיתה ב${COHORT.area}. בכיתה ${COHORT.seats} משתתפים.`,
+    a: `הקורס נפתח ב-${COHORT.startDate}. 6 מפגשים, ${COHORT.day}, ${COHORT.hours}, בכיתה ב${COHORT.area}. בכיתה ${COHORT.seats} משתתפים.`,
   },
   {
     q: 'כמה זה עולה, ומה לא כלול במחיר?',
@@ -117,7 +123,7 @@ function LeadForm({ id, onVisible }: { id: string; onVisible: (visible: boolean)
       type: 'booking',
       name: form.name.trim(),
       phone: form.phone.trim(),
-      message: `דף נחיתה: קורס Claude Code, מחזור ${COHORT.number} (${COHORT.startDate})${source ? `\nמקור: ${source}` : ''}`,
+      message: `דף נחיתה: קורס Claude Code, פתיחה ב-${COHORT.startDate}${source ? `\nמקור: ${source}` : ''}`,
       lang: 'he',
     });
   };
@@ -129,14 +135,14 @@ function LeadForm({ id, onVisible }: { id: string; onVisible: (visible: boolean)
           <CheckCircle className="w-11 h-11 mx-auto" style={{ color: 'var(--h-accent-ink)' }} aria-hidden="true" />
           <h3 className="text-2xl font-bold mt-3" style={{ color: 'var(--h-ink)' }}>הפרטים התקבלו</h3>
           <p className="mt-2 leading-relaxed" style={{ color: 'var(--h-ink-2)' }}>
-            נחזור אליכם בטלפון בהקדם, עם כל הפרטים על מחזור {COHORT.number}.
+            נחזור אליכם בטלפון בהקדם, עם כל הפרטים על הקורס.
           </p>
         </div>
       ) : (
         <form onSubmit={onSubmit} noValidate className="space-y-4">
           <div>
             <h2 className="text-xl md:text-2xl font-bold leading-snug" style={{ color: 'var(--h-ink)' }}>
-              רוצים מקום במחזור {COHORT.number}?
+              רוצים מקום בקורס הקרוב?
             </h2>
             <p className="mt-1.5 text-[0.95rem] leading-relaxed" style={{ color: 'var(--h-ink-2)' }}>
               משאירים שם וטלפון, ואנחנו חוזרים אליכם עם כל הפרטים.
@@ -181,7 +187,7 @@ export default function LandingClaudeCode() {
   const showBar = !formsVisible.top && !formsVisible.bottom;
 
   const facts = [
-    { icon: CalendarDays, value: COHORT.startDate, label: `פתיחת מחזור ${COHORT.number}` },
+    { icon: CalendarDays, value: COHORT.startDate, label: 'פתיחת הקורס' },
     { icon: Clock, value: COHORT.day, label: COHORT.hours },
     { icon: MapPin, value: COHORT.area, label: '6 מפגשים בכיתה' },
     { icon: Users, value: `${COHORT.seats} משתתפים`, label: 'בכיתה' },
@@ -190,8 +196,8 @@ export default function LandingClaudeCode() {
   return (
     <div className="site-v2 lp min-h-screen overflow-x-hidden" dir="rtl">
       <SEO
-        title="קורס Claude Code: בונים מוצר אמיתי עם AI, בלי רקע בתכנות"
-        description={`קורס Claude Code מעשי למי שלא כתב שורת קוד. מחזור ${COHORT.number} נפתח ב-${COHORT.startDate}, 6 מפגשים בכיתה ב${COHORT.area}. לא בנית, לא שילמת.`}
+        title="קורס קלוד קוד: בונים מוצר אמיתי, בלי לכתוב שורת קוד אחת"
+        description={`קורס קלוד קוד (Claude Code) מעשי למי שלא כתב שורת קוד. נפתח ב-${COHORT.startDate}, 6 מפגשים בכיתה ב${COHORT.area}. לא בנית, לא שילמת.`}
         canonical="/lp/claude-code"
         ogImage="/images/og/claude-code.jpg"
         noIndex
@@ -211,14 +217,15 @@ export default function LandingClaudeCode() {
           <div className="mx-auto max-w-6xl px-5 sm:px-8 py-10 md:py-16 grid gap-8 lg:gap-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-center text-start">
             <div>
               <p className="h-rise text-sm md:text-base font-semibold" style={{ color: 'var(--h-accent)' }}>
-                קורס Claude Code · מחזור {COHORT.number} · נפתח ב-{COHORT.startDate}
+                קורס Claude Code · נפתח ב-{COHORT.startDate}
               </p>
               <h1 id="lp-title" className="h-rise mt-3 text-white font-extrabold leading-[1.1]"
                 style={{ fontSize: 'clamp(2.1rem, 5vw, 3.6rem)' }}>
-                בונים מוצר אמיתי עם AI, גם בלי לכתוב שורת קוד
+                בונים מוצר אמיתי עם קלוד קוד!
+                <span className="lp-h1-sub">בלי לכתוב שורת קוד אחת.</span>
               </h1>
               <p className="h-rise h-rise-2 mt-5 text-lg md:text-xl leading-relaxed max-w-[52ch]" style={{ color: 'var(--h-on-dark)' }}>
-                6 מפגשים בכיתה, ב{COHORT.area}. בכל מפגש בונים משהו שעובד, ובסוף עולה לאוויר פרויקט משלכם: אתר, אפליקציה או אוטומציה לעבודה.
+                6 מפגשים מעשיים בכיתה, ב{COHORT.area}. עובדים בשלבים, בשיטה מסודרת, ויוצרים תוצרים חיים ועובדים לאורך כל הקורס.
               </p>
               <p className="h-rise h-rise-3 lp-guarantee-chip mt-6">
                 <ShieldCheck className="w-5 h-5 shrink-0" aria-hidden="true" />
@@ -249,10 +256,13 @@ export default function LandingClaudeCode() {
           <div className="mx-auto max-w-6xl px-5 sm:px-8 grid gap-8 lg:gap-12 lg:grid-cols-2 lg:items-center text-start">
             <div>
               <h2 id="lp-proof" className="text-2xl md:text-4xl font-bold leading-tight" style={{ color: 'var(--h-ink)' }}>
-                זה המחזור ה-{COHORT.number} של הקורס
+                מאחורינו שנתיים של קורסי AI
               </h2>
               <p className="mt-4 text-lg leading-relaxed" style={{ color: 'var(--h-ink-2)' }}>
-                ORTAM AI מעבירה הכשרות AI לארגונים, ובנתה את קורס מטמיע מערכות AI הרשמי של משרד העבודה.
+                קורסי קלוד קוד, הכשרות עובדים, קורסי AI בסיסיים ועוד. מעל ל-13 מחזורים מוצלחים.
+              </p>
+              <p className="mt-3 text-lg leading-relaxed" style={{ color: 'var(--h-ink-2)' }}>
+                בנינו את קורס מטמיע מערכות AI הרשמי של משרד העבודה.
               </p>
               <p className="mt-6 text-sm font-semibold" style={{ color: 'var(--h-ink-2)' }}>מעבירים קורסים ל:</p>
               <ul className="lp-clients mt-2">
@@ -274,7 +284,7 @@ export default function LandingClaudeCode() {
               דף נחיתה למוצר חדש. מערכת קטנה שתחליף את האקסל. אוטומציה ששולחת הצעות מחיר לבד. עד היום כל אחד מאלה חיכה לתקציב פיתוח או למתכנת פנוי.
             </p>
             <p className="mt-4 text-lg leading-relaxed" style={{ color: 'var(--h-ink-2)' }}>
-              עם Claude Code כותבים בעברית מה רוצים לבנות, וה-AI כותב את הקוד, מריץ אותו ומתקן אותו. בקורס לומדים לעשות את זה בצורה מסודרת, כך שהתוצאה עובדת גם אחרי ההדגמה.
+              עם Claude Code מתארים בעברית מה רוצים לבנות, וה-AI כותב את הקוד. בקורס לומדים לנהל את העבודה הזו שלב אחרי שלב, עד מערכת שעובדת באמת.
             </p>
           </div>
         </section>
@@ -283,14 +293,22 @@ export default function LandingClaudeCode() {
         <section aria-labelledby="lp-demo" className="lp-demo syl-hero has-demo" style={{ background: 'var(--h-dark)' }}>
           <div className="mx-auto max-w-6xl px-5 sm:px-8 pt-12 md:pt-16 text-start">
             <h2 id="lp-demo" className="text-white text-2xl md:text-4xl font-bold leading-tight">
-              בקשה אחת בעברית, ואתר שלם נבנה מול העיניים
+              שיטת ORTAM AI לבניית מערכות
             </h2>
+            <ul className="lp-method mt-7">
+              {METHOD.map(m => (
+                <li key={m.title}>
+                  <h3>{m.title}</h3>
+                  <p>{m.body}</p>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="syl-hero-media is-demo">
             <CodeDemoHero lang="he" captions={[
-              'כותבים ל-Claude Code מה רוצים לבנות',
-              'הוא מעצב, בונה ומעלה לאוויר',
-              'בקורס לומדים לכוון אותו ולבדוק את התוצאה',
+              'עובדים בשלבים',
+              'עובדים מסודר',
+              'דואגים לקוד מאובטח',
             ]} />
           </div>
         </section>
@@ -299,18 +317,18 @@ export default function LandingClaudeCode() {
         <section aria-labelledby="lp-build" className="py-12 md:py-16" style={{ background: 'var(--h-paper)' }}>
           <div className="mx-auto max-w-6xl px-5 sm:px-8 text-start">
             <h2 id="lp-build" className="text-2xl md:text-4xl font-bold leading-tight" style={{ color: 'var(--h-ink)' }}>
-              מה בונים בכל מפגש
+              מה לומדים בכל מפגש
             </h2>
             <p className="mt-4 text-lg leading-relaxed max-w-[60ch]" style={{ color: 'var(--h-ink-2)' }}>
-              הקורס מעשי. כל המשתתפים בונים פרויקטים עובדים ומסחריים, על המחשב שלהם.
+              בכל מפגש עובדים עבודה מעשית, ויוצרים תוצרים חיים ועובדים לאורך כל הקורס.
             </p>
             <ol className="lp-sessions mt-8">
               {SESSIONS.map((s, i) => (
-                <li key={s.title} className="lp-session">
+                <li key={s} className="lp-session">
                   <span className="syl-num" aria-hidden="true">{i + 1}</span>
                   <div>
-                    <p className="text-sm font-semibold" style={{ color: 'var(--h-ink-2)' }}>מפגש {i + 1} · {s.title}</p>
-                    <p className="mt-1 text-lg font-bold leading-snug" style={{ color: 'var(--h-ink)' }}>{s.build}</p>
+                    <p className="text-sm font-semibold" style={{ color: 'var(--h-ink-2)' }}>מפגש {i + 1}</p>
+                    <p className="mt-1 text-lg font-bold leading-snug" style={{ color: 'var(--h-ink)' }}>{s}</p>
                   </div>
                 </li>
               ))}
@@ -329,7 +347,7 @@ export default function LandingClaudeCode() {
               אנחנו מתחייבים לתוצאה. אם בסוף הקורס לא הצלחתם לבנות פרויקט עובד, מא' ועד ת', תקבלו החזר כספי מלא.
             </p>
             <a href="#lead-bottom" className="h-btn h-btn-accent mt-8">
-              לשריון מקום במחזור {COHORT.number}
+              לשריון מקום בקורס
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
@@ -385,7 +403,7 @@ export default function LandingClaudeCode() {
           <div className="mx-auto max-w-6xl px-5 sm:px-8 py-12 md:py-16 grid gap-8 lg:gap-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-center text-start">
             <div>
               <h2 id="lp-final" className="text-white text-3xl md:text-5xl font-extrabold leading-tight">
-                מחזור {COHORT.number} נפתח ב-{COHORT.startDate}
+                הקורס נפתח ב-{COHORT.startDate}
               </h2>
               <p className="mt-5 text-lg md:text-xl leading-relaxed" style={{ color: 'var(--h-on-dark)' }}>
                 {COHORT.seats} מקומות בכיתה. {COHORT.day}, {COHORT.hours}, ב{COHORT.area}.
@@ -417,7 +435,7 @@ export default function LandingClaudeCode() {
       </footer>
 
       <a href="#lead-bottom" className={`lp-bar${showBar ? ' is-on' : ''}`} tabIndex={showBar ? 0 : -1} aria-hidden={!showBar}>
-        <span>מחזור {COHORT.number} · {COHORT.startDate}</span>
+        <span>נפתח ב-{COHORT.startDate}</span>
         <span className="h-btn h-btn-accent">לשריון מקום</span>
       </a>
       <AccessibilityWidget />
