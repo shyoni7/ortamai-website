@@ -281,7 +281,7 @@ export default function LandingClaudeCode() {
           <div className="mx-auto max-w-6xl px-5 sm:px-8 grid gap-8 lg:gap-12 lg:grid-cols-2 lg:items-center text-start">
             <div>
               <h2 id="lp-proof" className="text-2xl md:text-4xl font-bold leading-tight" style={{ color: 'var(--h-ink)' }}>
-                מאחורינו שנתיים של קורסי AI
+                מאחורינו שלוש שנות ניסיון בקורסי AI
               </h2>
               <p className="mt-4 text-lg leading-relaxed" style={{ color: 'var(--h-ink-2)' }}>
                 קורסי קלוד קוד, הכשרות עובדים, קורסי AI בסיסיים ועוד. מעל ל-13 מחזורים מוצלחים.
