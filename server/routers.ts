@@ -238,7 +238,8 @@ export const appRouter = router({
         courseTitle: z.string().min(1).max(255),
         type: z.enum(["booking", "eligibility_check"]),
         name: z.string().min(2).max(255),
-        email: z.string().email().max(320),
+        // Short lead forms (ad landing pages) ask for a name and a phone only.
+        email: z.string().email().max(320).optional(),
         phone: z.string().min(5).max(50),
         message: z.string().max(3000).optional(),
         lang: z.enum(["he", "en"]).default("he"),
@@ -264,7 +265,7 @@ export const appRouter = router({
                 courseTitle: input.courseTitle,
                 type: input.type,
                 name: input.name,
-                email: input.email,
+                email: input.email ?? "",
                 phone: input.phone,
                 message: input.message ?? null,
                 lang: input.lang,
@@ -278,14 +279,16 @@ export const appRouter = router({
               input.type === "eligibility_check"
                 ? `🤝 בקשת בדיקת זכאות: ${input.courseTitle} — ${input.name}`
                 : `🎓 הזמנת קורס חדשה: ${input.courseTitle} — ${input.name}`,
-            content: `קורס: ${input.courseTitle}\nשם: ${input.name}\nאימייל: ${input.email}\nטלפון: ${input.phone}\n\nהודעה:\n${input.message ?? "ללא הודעה"}`,
+            content: `קורס: ${input.courseTitle}\nשם: ${input.name}\nאימייל: ${input.email ?? "לא נמסר"}\nטלפון: ${input.phone}\n\nהודעה:\n${input.message ?? "ללא הודעה"}`,
           })
         );
 
         if (!stored && !emailed) throw new Error("Submission could not be delivered");
 
         // Customer confirmation is a courtesy — never fail the order over it.
-        await attempt("ConfirmationEmail", () => sendCourseOrderConfirmationEmail(payload));
+        if (input.email) {
+          await attempt("ConfirmationEmail", () => sendCourseOrderConfirmationEmail(payload));
+        }
 
         return { success: true };
       }),

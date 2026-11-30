@@ -22,6 +22,7 @@ export const ROUTES = [
   "/academy", "/consulting", "/placement", "/about", "/contact",
   ...LANDING_PAGES.map(p => p.path),
   "/ai-guide", "/ai-guide/advanced", "/accessibility", "/privacy",
+  "/lp/claude-code",
 ];
 
 const HEAD_SLOT = /<!--app-head-->[\s\S]*?<!--\/app-head-->/;
