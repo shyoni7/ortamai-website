@@ -78,8 +78,8 @@ export default function PrivacyPolicy() {
               {
                 title: isRtl ? '7. קובצי Cookie' : '7. Cookies',
                 body: isRtl
-                  ? <p>אתר זה משתמש בקובצי Cookie כדי לשפר את חוויית המשתמש, וב-Google Analytics כדי למדוד את השימוש באתר: עמודים שנצפו, מקור ההגעה ופעולות כמו שליחת טופס. המידע נאסף באופן מצטבר, ופרטים שממלאים בטפסים אינם נשלחים ל-Google Analytics. באפשרותך לשלוט בהעדפות ה-Cookie שלך דרך הגדרות הדפדפן.</p>
-                  : <p>This site uses cookies to improve user experience, and Google Analytics to measure how the site is used: pages viewed, where visitors came from and actions such as sending a form. The data is collected in aggregate, and details entered in forms are not sent to Google Analytics. You can control cookie preferences through your browser settings.</p>,
+                  ? <p>אתר זה משתמש בקובצי Cookie כדי לשפר את חוויית המשתמש, וב-Google Analytics ובפיקסל של Meta (פייסבוק ואינסטגרם) כדי למדוד את השימוש באתר ואת יעילות הפרסום: עמודים שנצפו, מקור ההגעה ופעולות כמו שליחת טופס. פרטים שממלאים בטפסים אינם נשלחים ל-Google Analytics או ל-Meta. באפשרותך לשלוט בהעדפות ה-Cookie שלך דרך הגדרות הדפדפן.</p>
+                  : <p>This site uses cookies to improve user experience, and Google Analytics and the Meta Pixel (Facebook and Instagram) to measure how the site is used and how advertising performs: pages viewed, where visitors came from and actions such as sending a form. Details entered in forms are not sent to Google Analytics or to Meta. You can control cookie preferences through your browser settings.</p>,
               },
               {
                 title: isRtl ? '8. שינויים במדיניות' : '8. Policy Changes',

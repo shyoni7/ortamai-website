@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { trackEvent } from '@/lib/analytics';
+import { trackLead } from '@/lib/analytics';
 import { Mail, Phone, MapPin, Send, ArrowLeft, ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { trpc } from '@/lib/trpc';
@@ -19,7 +19,7 @@ export default function Contact() {
   const submitContact = trpc.contact.submit.useMutation({
     onSuccess: () => {
       toast.success(t.contact.form_success);
-      trackEvent('generate_lead', { form: 'contact' });
+      trackLead({ form: 'contact' });
       setForm({ name: '', email: '', phone: '', company: '', message: '' });
     },
     onError: () => {

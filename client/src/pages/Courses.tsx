@@ -6,7 +6,7 @@ import {
 import { Link } from 'wouter';
 import { useLanguage } from '@/contexts/LanguageContext';
 import SEO from '@/components/SEO';
-import { trackEvent } from '@/lib/analytics';
+import { trackLead } from '@/lib/analytics';
 import FaqSection from '@/components/FaqSection';
 import { COURSES_FAQ, faqSchema } from '@/data/faqs';
 import { trpc } from '@/lib/trpc';
@@ -423,7 +423,7 @@ export function OrderDialog({ target, isRtl, dir, lang, onClose }: {
     onSuccess: () => {
       setSubmitted(true);
       // A lead: which course and what kind of request, no personal details.
-      trackEvent('generate_lead', { form: target.type, course: target.course.slug, value: target.course.price, currency: 'ILS' });
+      trackLead({ form: target.type, course: target.course.slug, value: target.course.price, currency: 'ILS' });
     },
     onError: () => {
       toast.error(isRtl

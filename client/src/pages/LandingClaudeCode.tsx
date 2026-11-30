@@ -5,7 +5,7 @@ import SEO from '@/components/SEO';
 import AccessibilityWidget from '@/components/AccessibilityWidget';
 import CodeDemoHero from '@/components/CodeDemoHero';
 import { trpc } from '@/lib/trpc';
-import { trackEvent } from '@/lib/analytics';
+import { trackLead } from '@/lib/analytics';
 import '@/styles/courses.css';
 import '@/styles/landing.css';
 
@@ -94,7 +94,7 @@ function LeadForm({ id, onVisible }: { id: string; onVisible: (visible: boolean)
   const submit = trpc.courses.submitOrder.useMutation({
     onSuccess: () => {
       setDone(true);
-      trackEvent('generate_lead', { form: 'lp_claude_code', course: COHORT.courseSlug, value: 2900, currency: 'ILS' });
+      trackLead({ form: 'lp_claude_code', course: COHORT.courseSlug, value: 2900, currency: 'ILS' });
     },
     onError: () => setFailed(true),
   });
