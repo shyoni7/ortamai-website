@@ -1,0 +1,96 @@
+/* Ad landing page (/lp/...). One action per page: the lead form. */
+
+.lp { background: var(--h-ground); }
+.lp-top { position: sticky; top: 0; z-index: 40; background: rgba(255, 255, 255, 0.94); border-bottom: 1px solid var(--h-line); }
+@supports (backdrop-filter: blur(1px)) { .lp-top { backdrop-filter: blur(10px); } }
+.site-v2 .lp-top-btn { min-height: 2.5rem; padding: 0.45rem 1.1rem; font-size: 0.95rem; }
+
+/* Anchors land below the sticky top bar. */
+.lp-anchor, .lp-form { scroll-margin-top: 5.5rem; }
+
+.lp-form {
+  background: #FFFFFF; border-radius: 20px; padding: 1.5rem;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.65);
+}
+@media (min-width: 768px) { .lp-form { padding: 1.75rem; } }
+
+.lp-guarantee-chip {
+  display: inline-flex; align-items: flex-start; gap: 0.6rem; max-width: 34rem;
+  padding: 0.75rem 1rem; border-radius: 14px; line-height: 1.5;
+  color: #FFFFFF; background: rgba(61, 220, 151, 0.14); border: 1px solid rgba(61, 220, 151, 0.45);
+}
+.lp-guarantee-chip svg { color: var(--h-accent); margin-top: 0.15rem; }
+.lp-guarantee-chip strong { color: var(--h-accent); }
+
+.lp-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+@media (min-width: 900px) { .lp-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; } }
+.lp-fact {
+  display: flex; align-items: center; gap: 0.7rem; padding: 0.8rem 0.9rem; border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.lp-fact dd { font-family: 'Rubik', 'Heebo', sans-serif; font-weight: 700; font-size: 1.05rem; line-height: 1.25; color: #FFFFFF; }
+.lp-fact dt { font-size: 0.82rem; line-height: 1.3; color: var(--h-on-dark); }
+
+.lp-clients { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; }
+.lp-clients li {
+  padding: 0.5rem 0.95rem; border-radius: 999px; font-weight: 700; font-size: 1rem;
+  color: var(--h-ink); background: var(--h-ground); border: 1px solid var(--h-line);
+}
+
+.lp-sessions { display: grid; gap: 0.75rem; list-style: none; padding: 0; }
+@media (min-width: 768px) { .lp-sessions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .lp-sessions { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.lp-session {
+  display: flex; gap: 0.9rem; align-items: flex-start; padding: 1.1rem 1.15rem;
+  background: var(--h-ground); border: 1px solid var(--h-line); border-radius: 16px;
+}
+
+.lp-checks { display: grid; gap: 0.8rem; list-style: none; padding: 0; }
+.lp-checks li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 1.0625rem; line-height: 1.6; color: var(--h-ink); }
+.lp-checks svg { color: var(--h-accent-ink); }
+
+/* The coded demo, reused from the syllabus hero, here as a section of its own. */
+.lp-demo .syl-hero-media.is-demo { max-width: 72rem; margin-inline: auto; }
+@media (min-width: 1024px) {
+  .lp-demo .syl-hero-media.is-demo { position: relative; inset: auto; width: 100%; height: 34rem; }
+}
+
+.lp-foot { background: #FFFFFF; border-top: 1px solid var(--h-line); color: var(--h-ink-2); padding-bottom: 4.5rem; }
+.lp-foot a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 1024px) { .lp-foot { padding-bottom: 0; } }
+
+/* Phone: a bottom button while no form is on screen. */
+.lp-bar {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 45;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  /* The accessibility button floats over the bar's left corner, so the bar's button sits beside it. */
+  padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom)); padding-left: 4.75rem;
+  background: var(--h-dark); color: #FFFFFF; font-weight: 600; text-decoration: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  transform: translateY(110%); transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lp-bar.is-on { transform: none; }
+.site-v2 .lp-bar .h-btn { min-height: 2.6rem; padding: 0.5rem 1.2rem; }
+@media (min-width: 1024px) { .lp-bar { display: none; } }
+@media (prefers-reduced-motion: reduce) { .lp-bar { transition: none; } }
+
+/* Headline: the promise, then its second line in the accent colour. */
+.lp-h1-sub { display: block; margin-top: 0.15em; color: var(--h-accent); }
+
+/* The working method, above the demo. */
+.lp-method { display: grid; gap: 0.75rem; list-style: none; padding: 0; }
+@media (min-width: 768px) { .lp-method { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.lp-method li { padding: 1.1rem 1.2rem; border-radius: 16px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); }
+.lp-method h3 { font-family: 'Rubik', 'Heebo', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--h-accent); }
+.lp-method p { margin-top: 0.4rem; line-height: 1.6; color: var(--h-on-dark); }
+
+/* Link from the money-back commitment to the terms. */
+.lp-terms { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.lp-foot .flex { flex-wrap: wrap; }
+
+/* Who teaches */
+.lp-teacher-photo { width: 100%; max-width: 22rem; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; box-shadow: 0 30px 50px -30px rgba(31, 16, 41, 0.6); }
+.lp-teacher-facts { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.lp-teacher-facts > div { display: flex; flex-direction: column; padding: 0.8rem 1.1rem; border-radius: 14px; background: #FFFFFF; border: 1px solid var(--h-line); }
+.lp-teacher-facts dd { font-family: 'Rubik', 'Heebo', sans-serif; font-weight: 800; font-size: 1.5rem; line-height: 1.15; color: var(--h-ink); }
+.lp-teacher-facts dt { font-size: 0.95rem; color: var(--h-ink-2); }

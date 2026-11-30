@@ -158,7 +158,8 @@ export interface CourseOrderEmailPayload {
   type: 'booking' | 'eligibility_check';
   courseTitle: string;
   name: string;
-  email: string;
+  /** Missing when the lead came from a short form that asks for a phone only. */
+  email?: string;
   phone: string;
   message?: string;
 }
@@ -176,7 +177,7 @@ export async function sendCourseOrderEmail(payload: CourseOrderEmailPayload): Pr
     [
       [isEligibility ? 'מסלול:' : 'קורס:', courseTitle],
       ['שם:', name],
-      ['מייל:', `<a href="mailto:${email}" style="color: #7c3aed;">${email}</a>`],
+      ['מייל:', email ? `<a href="mailto:${email}" style="color: #7c3aed;">${email}</a>` : 'לא נמסר'],
       ['טלפון:', phone],
     ],
     message || 'ללא הודעה'
@@ -185,7 +186,7 @@ export async function sendCourseOrderEmail(payload: CourseOrderEmailPayload): Pr
   await transporter.sendMail({
     from: `"ORTAM AI Website" <${process.env.SMTP_USER}>`,
     to: recipientAddress(),
-    replyTo: email,
+    ...(email && { replyTo: email }),
     subject: isEligibility
       ? `[בדיקת זכאות] ${courseTitle} — ${name}`
       : `[הזמנת קורס] ${courseTitle} — ${name}`,
@@ -197,6 +198,7 @@ export async function sendCourseOrderEmail(payload: CourseOrderEmailPayload): Pr
 export async function sendCourseOrderConfirmationEmail(payload: CourseOrderEmailPayload): Promise<void> {
   requireEmailConfig();
   const { type, courseTitle, name, email } = payload;
+  if (!email) return;
   const isEligibility = type === 'eligibility_check';
 
   const body = isEligibility

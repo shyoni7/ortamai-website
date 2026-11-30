@@ -469,9 +469,11 @@ function OrdersTab({ dbAvailable }: { dbAvailable: boolean }) {
                 <a href={`tel:${order.phone}`} className="flex items-center gap-1.5 hover:underline" dir="ltr">
                   <Phone className="w-4 h-4 text-gray-400" />{order.phone}
                 </a>
-                <a href={`mailto:${order.email}`} className="flex items-center gap-1.5 hover:underline" dir="ltr">
-                  <Mail className="w-4 h-4 text-gray-400" />{order.email}
-                </a>
+                {order.email && (
+                  <a href={`mailto:${order.email}`} className="flex items-center gap-1.5 hover:underline" dir="ltr">
+                    <Mail className="w-4 h-4 text-gray-400" />{order.email}
+                  </a>
+                )}
               </div>
               {order.message && (
                 <p className="text-sm text-gray-500 bg-gray-50 rounded-lg p-3 mb-3 whitespace-pre-wrap">{order.message}</p>
