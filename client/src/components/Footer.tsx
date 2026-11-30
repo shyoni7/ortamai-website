@@ -76,6 +76,7 @@ export default function Footer() {
           <p>© {year} ORTAM AI. {t.footer.rights}</p>
           <div className="flex gap-6">
             <Link href="/accessibility" className="site-footer-link">{t.footer.accessibility}</Link>
+            <Link href="/terms" className="site-footer-link">{he ? 'תקנון וביטולים' : 'Terms and Cancellations'}</Link>
             <Link href="/privacy" className="site-footer-link">{he ? 'מדיניות פרטיות' : 'Privacy Policy'}</Link>
           </div>
         </div>

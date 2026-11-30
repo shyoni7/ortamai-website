@@ -229,7 +229,7 @@ export default function LandingClaudeCode() {
               </p>
               <p className="h-rise h-rise-3 lp-guarantee-chip mt-6">
                 <ShieldCheck className="w-5 h-5 shrink-0" aria-hidden="true" />
-                <span><strong>לא בנית, לא שילמת.</strong> החזר כספי מלא אם לא יצאתם עם פרויקט עובד, <a href="/terms" target="_blank" rel="noopener" className="lp-terms">בהתאם לתקנון ומדיניות הביטולים</a>.</span>
+                <span><strong>לא בנית, לא שילמת.</strong> החזר כספי מלא אם לא יצאתם עם פרויקט עובד, <a href="/terms#guarantee" target="_blank" rel="noopener" className="lp-terms">בהתאם לתקנון ומדיניות הביטולים</a>.</span>
               </p>
             </div>
             <div id="lead" className="lp-anchor">
@@ -372,7 +372,7 @@ export default function LandingClaudeCode() {
               אנחנו מתחייבים לתוצאה. אם בסוף הקורס לא הצלחתם לבנות פרויקט עובד, מא' ועד ת', תקבלו החזר כספי מלא.
             </p>
             <p className="mt-3 text-base" style={{ color: 'var(--h-on-dark)' }}>
-              ההחזר <a href="/terms" target="_blank" rel="noopener" className="lp-terms">בהתאם לתקנון ומדיניות הביטולים</a>.
+              ההחזר <a href="/terms#guarantee" target="_blank" rel="noopener" className="lp-terms">בהתאם לתקנון ומדיניות הביטולים</a>.
             </p>
             <a href="#lead-bottom" className="h-btn h-btn-accent mt-8">
               לשריון מקום בקורס
@@ -444,7 +444,7 @@ export default function LandingClaudeCode() {
               </p>
               <p className="lp-guarantee-chip mt-6">
                 <ShieldCheck className="w-5 h-5 shrink-0" aria-hidden="true" />
-                <span><strong>לא בנית, לא שילמת.</strong> החזר כספי מלא אם לא יצאתם עם פרויקט עובד, <a href="/terms" target="_blank" rel="noopener" className="lp-terms">בהתאם לתקנון ומדיניות הביטולים</a>.</span>
+                <span><strong>לא בנית, לא שילמת.</strong> החזר כספי מלא אם לא יצאתם עם פרויקט עובד, <a href="/terms#guarantee" target="_blank" rel="noopener" className="lp-terms">בהתאם לתקנון ומדיניות הביטולים</a>.</span>
               </p>
             </div>
             <LeadForm id="lead-bottom" onVisible={v => setFormsVisible(p => ({ ...p, bottom: v }))} />
