@@ -39,6 +39,22 @@ const SESSIONS = [
   'פרויקט גמר: מרעיון למוצר באוויר',
 ];
 
+/**
+ * Graduates' words. Quotes are excerpts, copied exactly as written: never reword them.
+ * `lead` is the line shown large, `more` the sentences under it.
+ */
+const TESTIMONIALS = [
+  {
+    name: 'אלה שקליאר',
+    role: 'סגנית מנהלת, רכזת מתמטיקה ורכזת טכנופדגוגיה בבית ספר',
+    lead: 'ללא ידע קודם בתכנות, ותוך זמן קצר, למדתי להפוך רעיונות לאתרים ולכלים דיגיטליים',
+    more: [
+      'בזכות ההדרכה של יוני וההיכרות עם Claude Code, גיליתי עולם חדש של אפשרויות.',
+      'יוני מנגיש את העולם הטכנולוגי בצורה פשוטה, ברורה ומעשית.',
+    ],
+  },
+];
+
 const METHOD = [
   { title: 'עובדים בשלבים', body: 'מפרקים כל מערכת לצעדים קטנים: מתכננים, בונים חלק, בודקים שהוא עובד, וממשיכים לחלק הבא.' },
   { title: 'עובדים מסודר', body: 'שומרים גרסאות, מתעדים החלטות ויודעים בכל רגע מה נבנה ומה נשאר.' },
@@ -296,6 +312,29 @@ export default function LandingClaudeCode() {
             </div>
             <img src="/images/home/ai-hero-projector.webp" alt="כיתת לימוד: משתתפים יושבים מול מסך עם מחשבים ניידים" loading="lazy"
               className="w-full aspect-[4/3] object-cover rounded-[16px]" />
+          </div>
+        </section>
+
+        {/* Graduates */}
+        <section aria-labelledby="lp-voices" className="lp-voices py-12 md:py-16">
+          <div className="mx-auto max-w-4xl px-5 sm:px-8 text-start">
+            <h2 id="lp-voices" className="text-sm md:text-base font-semibold" style={{ color: 'var(--h-accent-ink)' }}>
+              בוגרים מספרים
+            </h2>
+            <div className="mt-4 grid gap-6">
+              {TESTIMONIALS.map(t => (
+                <figure key={t.name} className="lp-voice">
+                  <blockquote>
+                    <p className="lp-voice-lead">"{t.lead}"</p>
+                    {t.more.map(m => <p key={m} className="lp-voice-more">{m}</p>)}
+                  </blockquote>
+                  <figcaption>
+                    <strong>{t.name}</strong>
+                    <span>{t.role}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </section>
 

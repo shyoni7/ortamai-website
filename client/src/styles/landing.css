@@ -94,3 +94,13 @@
 .lp-teacher-facts > div { display: flex; flex-direction: column; padding: 0.8rem 1.1rem; border-radius: 14px; background: #FFFFFF; border: 1px solid var(--h-line); }
 .lp-teacher-facts dd { font-family: 'Rubik', 'Heebo', sans-serif; font-weight: 800; font-size: 1.5rem; line-height: 1.15; color: var(--h-ink); }
 .lp-teacher-facts dt { font-size: 0.95rem; color: var(--h-ink-2); }
+
+/* Graduates' words */
+.lp-voices { background: #ECFAF3; }
+.lp-voice { margin: 0; padding: 1.5rem; border-radius: 20px; background: #FFFFFF; border: 1px solid rgba(21, 122, 80, 0.2); }
+@media (min-width: 768px) { .lp-voice { padding: 2.25rem; } }
+.lp-voice-lead { font-family: 'Rubik', 'Heebo', sans-serif; font-weight: 700; font-size: clamp(1.4rem, 3.4vw, 2.1rem); line-height: 1.3; color: var(--h-ink); }
+.lp-voice-more { margin-top: 0.9rem; font-size: 1.0625rem; line-height: 1.7; color: var(--h-ink-2); }
+.lp-voice figcaption { margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid var(--h-line); display: flex; flex-direction: column; gap: 0.15rem; }
+.lp-voice figcaption strong { font-size: 1.1rem; color: var(--h-ink); }
+.lp-voice figcaption span { font-size: 0.95rem; color: var(--h-ink-2); }
