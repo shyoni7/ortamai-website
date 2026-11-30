@@ -251,6 +251,31 @@ export default function LandingClaudeCode() {
           </div>
         </section>
 
+        {/* Who teaches */}
+        <section aria-labelledby="lp-teacher" className="py-12 md:py-16" style={{ background: 'var(--h-ground)' }}>
+          <div className="mx-auto max-w-6xl px-5 sm:px-8 grid gap-8 lg:gap-12 md:grid-cols-[18rem_minmax(0,1fr)] lg:grid-cols-[22rem_minmax(0,1fr)] md:items-center text-start">
+            <img src="/images/team/yonatan.webp" alt="יהונתן השלי, המנהל האקדמי והמרצה הראשי של הקורס" width="800" height="1000"
+              loading="lazy" className="lp-teacher-photo" />
+            <div>
+              <p className="text-sm md:text-base font-semibold" style={{ color: 'var(--h-accent-ink)' }}>מי מלמד אתכם</p>
+              <h2 id="lp-teacher" className="mt-2 text-3xl md:text-4xl font-bold leading-tight" style={{ color: 'var(--h-ink)' }}>
+                יהונתן השלי
+              </h2>
+              <p className="mt-1 text-lg font-semibold" style={{ color: 'var(--h-ink-2)' }}>המנהל האקדמי של הקורס והמרצה הראשי</p>
+              <dl className="lp-teacher-facts mt-6">
+                <div><dd>15 שנה</dd><dt>בניהול חברות טכנולוגיה</dt></div>
+                <div><dd>3 שנים</dd><dt>כמרצה ל-AI</dt></div>
+              </dl>
+              <p className="mt-6 text-lg leading-relaxed max-w-[58ch]" style={{ color: 'var(--h-ink-2)' }}>
+                יהונתן ניהל והוביל, כמרצה וכמנהל אקדמי, את כל הקורסים שלנו בכלל ביטוח, בבנק לאומי, במכון למנהיגות ובהסתדרות.
+              </p>
+              <p className="mt-3 text-lg leading-relaxed max-w-[58ch]" style={{ color: 'var(--h-ink-2)' }}>
+                לצידו צוות מרצים מנוסה, שמרצה ועובד עם המוסדות המוכרים בשוק.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Proof */}
         <section aria-labelledby="lp-proof" className="py-12 md:py-16" style={{ background: 'var(--h-paper)' }}>
           <div className="mx-auto max-w-6xl px-5 sm:px-8 grid gap-8 lg:gap-12 lg:grid-cols-2 lg:items-center text-start">
