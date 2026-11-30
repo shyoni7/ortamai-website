@@ -39,6 +39,22 @@ const SESSIONS = [
   'פרויקט גמר: מרעיון למוצר באוויר',
 ];
 
+/**
+ * Graduates' words. Quotes are excerpts, copied exactly as written: never reword them.
+ * `lead` is the line shown large, `more` the sentences under it.
+ */
+const TESTIMONIALS = [
+  {
+    name: 'אלה שקליאר',
+    role: 'סגנית מנהלת, רכזת מתמטיקה ורכזת טכנופדגוגיה בבית ספר',
+    lead: 'ללא ידע קודם בתכנות, ותוך זמן קצר, למדתי להפוך רעיונות לאתרים ולכלים דיגיטליים',
+    more: [
+      'בזכות ההדרכה של יוני וההיכרות עם Claude Code, גיליתי עולם חדש של אפשרויות.',
+      'יוני מנגיש את העולם הטכנולוגי בצורה פשוטה, ברורה ומעשית.',
+    ],
+  },
+];
+
 const METHOD = [
   { title: 'עובדים בשלבים', body: 'מפרקים כל מערכת לצעדים קטנים: מתכננים, בונים חלק, בודקים שהוא עובד, וממשיכים לחלק הבא.' },
   { title: 'עובדים מסודר', body: 'שומרים גרסאות, מתעדים החלטות ויודעים בכל רגע מה נבנה ומה נשאר.' },
@@ -84,7 +100,12 @@ function campaignSource(): string {
   return parts.join(', ');
 }
 
-function LeadForm({ id, onVisible }: { id: string; onVisible: (visible: boolean) => void }) {
+function LeadForm({ id, onVisible, compact = false }: {
+  id: string;
+  onVisible: (visible: boolean) => void;
+  /** On a phone, drop the heading: the page headline right above already says what this is. */
+  compact?: boolean;
+}) {
   const [form, setForm] = useState({ name: '', phone: '' });
   const [errors, setErrors] = useState<{ name?: string; phone?: string }>({});
   const [done, setDone] = useState(false);
@@ -139,8 +160,8 @@ function LeadForm({ id, onVisible }: { id: string; onVisible: (visible: boolean)
           </p>
         </div>
       ) : (
-        <form onSubmit={onSubmit} noValidate className="space-y-4">
-          <div>
+        <form onSubmit={onSubmit} noValidate className="space-y-4" aria-label="השארת פרטים לקורס Claude Code">
+          <div className={compact ? 'hidden md:block' : undefined}>
             <h2 className="text-xl md:text-2xl font-bold leading-snug" style={{ color: 'var(--h-ink)' }}>
               רוצים מקום בקורס הקרוב?
             </h2>
@@ -213,34 +234,33 @@ export default function LandingClaudeCode() {
 
       <main id="main-content">
         {/* Hero */}
-        <section aria-labelledby="lp-title" style={{ background: 'var(--h-dark)' }}>
-          <div className="mx-auto max-w-6xl px-5 sm:px-8 py-10 md:py-16 grid gap-8 lg:gap-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-center text-start">
+        <section aria-labelledby="lp-title" className="lp-hero">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8 pt-7 pb-8 md:py-16 grid gap-6 lg:gap-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-center text-start">
             <div>
-              <p className="h-rise text-sm md:text-base font-semibold" style={{ color: 'var(--h-accent)' }}>
+              <p className="h-rise lp-eyebrow">
                 קורס Claude Code · נפתח ב-{COHORT.startDate}
               </p>
-              <h1 id="lp-title" className="h-rise mt-3 text-white font-extrabold leading-[1.1]"
-                style={{ fontSize: 'clamp(2.1rem, 5vw, 3.6rem)' }}>
+              <h1 id="lp-title" className="h-rise lp-h1 mt-4 text-white font-extrabold">
                 בונים מוצר אמיתי עם קלוד קוד!
                 <span className="lp-h1-sub">בלי לכתוב שורת קוד אחת.</span>
               </h1>
-              <p className="h-rise h-rise-2 mt-5 text-lg md:text-xl leading-relaxed max-w-[52ch]" style={{ color: 'var(--h-on-dark)' }}>
-                6 מפגשים מעשיים בכיתה, ב{COHORT.area}. עובדים בשלבים, בשיטה מסודרת, ויוצרים תוצרים חיים ועובדים לאורך כל הקורס.
-              </p>
-              <p className="h-rise h-rise-3 lp-guarantee-chip mt-6">
-                <ShieldCheck className="w-5 h-5 shrink-0" aria-hidden="true" />
-                <span><strong>לא בנית, לא שילמת.</strong> החזר כספי מלא אם לא יצאתם עם פרויקט עובד, <a href="/terms#guarantee" target="_blank" rel="noopener" className="lp-terms">בהתאם לתקנון ומדיניות הביטולים</a>.</span>
+              <p className="h-rise h-rise-2 mt-4 text-xl md:text-2xl leading-snug" style={{ color: 'var(--h-on-dark)' }}>
+                6 מפגשים מעשיים פרונטליים.
               </p>
             </div>
             <div id="lead" className="lp-anchor">
-              <LeadForm id="lead-top" onVisible={v => setFormsVisible(p => ({ ...p, top: v }))} />
+              <LeadForm id="lead-top" compact onVisible={v => setFormsVisible(p => ({ ...p, top: v }))} />
             </div>
           </div>
-          <div className="mx-auto max-w-6xl px-5 sm:px-8 pb-10 md:pb-14">
+        </section>
+
+        {/* Course details: out of the hero, for whoever wants more. */}
+        <section aria-label="פרטי הקורס" className="lp-facts-band">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8 py-5 md:py-6">
             <dl className="lp-facts">
               {facts.map(f => (
                 <div key={f.label} className="lp-fact">
-                  <f.icon className="w-5 h-5 shrink-0" style={{ color: 'var(--h-accent)' }} aria-hidden="true" />
+                  <f.icon className="w-5 h-5 shrink-0" aria-hidden="true" />
                   <div className="flex flex-col-reverse">
                     <dt>{f.label}</dt>
                     <dd>{f.value}</dd>
@@ -296,6 +316,29 @@ export default function LandingClaudeCode() {
             </div>
             <img src="/images/home/ai-hero-projector.webp" alt="כיתת לימוד: משתתפים יושבים מול מסך עם מחשבים ניידים" loading="lazy"
               className="w-full aspect-[4/3] object-cover rounded-[16px]" />
+          </div>
+        </section>
+
+        {/* Graduates */}
+        <section aria-labelledby="lp-voices" className="lp-voices py-12 md:py-16">
+          <div className="mx-auto max-w-4xl px-5 sm:px-8 text-start">
+            <h2 id="lp-voices" className="text-sm md:text-base font-semibold" style={{ color: 'var(--h-accent-ink)' }}>
+              בוגרים מספרים
+            </h2>
+            <div className="mt-4 grid gap-6">
+              {TESTIMONIALS.map(t => (
+                <figure key={t.name} className="lp-voice">
+                  <blockquote>
+                    <p className="lp-voice-lead">"{t.lead}"</p>
+                    {t.more.map(m => <p key={m} className="lp-voice-more">{m}</p>)}
+                  </blockquote>
+                  <figcaption>
+                    <strong>{t.name}</strong>
+                    <span>{t.role}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </section>
 
