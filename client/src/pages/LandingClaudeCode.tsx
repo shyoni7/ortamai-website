@@ -247,10 +247,19 @@ export default function LandingClaudeCode() {
               <p className="h-rise h-rise-2 mt-4 text-xl md:text-2xl leading-snug" style={{ color: 'var(--h-on-dark)' }}>
                 6 מפגשים מעשיים פרונטליים.
               </p>
+              {/* The commitment, in one short line: beside the headline on wide screens, under the form otherwise. */}
+              <p className="h-rise h-rise-3 lp-guarantee-chip lp-chip-wide mt-6">
+                <ShieldCheck className="w-5 h-5 shrink-0" aria-hidden="true" />
+                <span><strong>לא בנית, לא שילמת.</strong> החזר כספי מלא, <a href="/terms#guarantee" target="_blank" rel="noopener" className="lp-terms">בהתאם לתקנון</a>.</span>
+              </p>
             </div>
             <div id="lead" className="lp-anchor">
               <LeadForm id="lead-top" compact onVisible={v => setFormsVisible(p => ({ ...p, top: v }))} />
             </div>
+            <p className="lp-guarantee-chip lp-chip-narrow">
+              <ShieldCheck className="w-5 h-5 shrink-0" aria-hidden="true" />
+              <span><strong>לא בנית, לא שילמת.</strong> החזר כספי מלא, <a href="/terms#guarantee" target="_blank" rel="noopener" className="lp-terms">בהתאם לתקנון</a>.</span>
+            </p>
           </div>
         </section>
 
