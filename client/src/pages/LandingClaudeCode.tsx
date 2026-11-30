@@ -294,7 +294,7 @@ export default function LandingClaudeCode() {
                 {CLIENTS.map(c => <li key={c}>{c}</li>)}
               </ul>
             </div>
-            <img src="/images/home/class-applause.webp" alt="משתתפים מוחאים כפיים בסיום מפגש בכיתה" loading="lazy"
+            <img src="/images/home/ai-hero-projector.webp" alt="כיתת לימוד: משתתפים יושבים מול מסך עם מחשבים ניידים" loading="lazy"
               className="w-full aspect-[4/3] object-cover rounded-[16px]" />
           </div>
         </section>
