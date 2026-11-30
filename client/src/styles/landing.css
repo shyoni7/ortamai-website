@@ -141,3 +141,7 @@
 .lp-facts-band .lp-fact svg { color: var(--h-accent-ink); }
 .lp-facts-band .lp-fact dd { color: var(--h-ink); }
 .lp-facts-band .lp-fact dt { color: var(--h-ink-2); }
+
+/* In the hero the commitment is a single line, so it hugs its text. */
+.lp-hero .lp-guarantee-chip { width: fit-content; max-width: 100%; }
+@media (max-width: 1023px) { .lp-hero .lp-guarantee-chip { margin-inline: auto; } }
