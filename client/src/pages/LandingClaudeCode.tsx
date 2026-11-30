@@ -56,7 +56,7 @@ const FAQ = [
   },
   {
     q: 'איך עובדת ההתחייבות "לא בנית, לא שילמת"?',
-    a: 'אם בסוף הקורס לא הצלחתם לבנות פרויקט עובד, מא\' ועד ת\', תקבלו החזר כספי מלא.',
+    a: 'אם בסוף הקורס לא הצלחתם לבנות פרויקט עובד, מא\' ועד ת\', תקבלו החזר כספי מלא, בהתאם לתקנון ומדיניות הביטולים. קישור לתקנון מופיע בתחתית הדף.',
   },
   {
     q: 'מתי ואיפה הקורס מתקיים?',
@@ -229,7 +229,7 @@ export default function LandingClaudeCode() {
               </p>
               <p className="h-rise h-rise-3 lp-guarantee-chip mt-6">
                 <ShieldCheck className="w-5 h-5 shrink-0" aria-hidden="true" />
-                <span><strong>לא בנית, לא שילמת.</strong> החזר כספי מלא אם לא יצאתם עם פרויקט עובד.</span>
+                <span><strong>לא בנית, לא שילמת.</strong> החזר כספי מלא אם לא יצאתם עם פרויקט עובד, <a href="/terms" target="_blank" rel="noopener" className="lp-terms">בהתאם לתקנון ומדיניות הביטולים</a>.</span>
               </p>
             </div>
             <div id="lead" className="lp-anchor">
@@ -346,6 +346,9 @@ export default function LandingClaudeCode() {
             <p className="mt-5 text-lg md:text-xl leading-relaxed" style={{ color: 'var(--h-on-dark)' }}>
               אנחנו מתחייבים לתוצאה. אם בסוף הקורס לא הצלחתם לבנות פרויקט עובד, מא' ועד ת', תקבלו החזר כספי מלא.
             </p>
+            <p className="mt-3 text-base" style={{ color: 'var(--h-on-dark)' }}>
+              ההחזר <a href="/terms" target="_blank" rel="noopener" className="lp-terms">בהתאם לתקנון ומדיניות הביטולים</a>.
+            </p>
             <a href="#lead-bottom" className="h-btn h-btn-accent mt-8">
               לשריון מקום בקורס
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
@@ -416,7 +419,7 @@ export default function LandingClaudeCode() {
               </p>
               <p className="lp-guarantee-chip mt-6">
                 <ShieldCheck className="w-5 h-5 shrink-0" aria-hidden="true" />
-                <span><strong>לא בנית, לא שילמת.</strong> החזר כספי מלא אם לא יצאתם עם פרויקט עובד.</span>
+                <span><strong>לא בנית, לא שילמת.</strong> החזר כספי מלא אם לא יצאתם עם פרויקט עובד, <a href="/terms" target="_blank" rel="noopener" className="lp-terms">בהתאם לתקנון ומדיניות הביטולים</a>.</span>
               </p>
             </div>
             <LeadForm id="lead-bottom" onVisible={v => setFormsVisible(p => ({ ...p, bottom: v }))} />
@@ -428,6 +431,7 @@ export default function LandingClaudeCode() {
         <div className="mx-auto max-w-6xl px-5 sm:px-8 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
           <p>© {new Date().getFullYear()} ORTAM AI · <a href="tel:+972523381822" dir="ltr">052-338-1822</a></p>
           <div className="flex gap-5">
+            <Link href="/terms">תקנון ומדיניות ביטולים</Link>
             <Link href="/privacy">מדיניות פרטיות</Link>
             <Link href="/accessibility">הצהרת נגישות</Link>
           </div>

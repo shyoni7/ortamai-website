@@ -22,6 +22,7 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import NotFound from "./pages/NotFound";
 import Landing from "./pages/Landing";
 import LandingClaudeCode from "./pages/LandingClaudeCode";
+import Terms from "./pages/Terms";
 import { LANDING_PAGES } from "./data/landingPages";
 
 function Router() {
@@ -72,6 +73,7 @@ function PublicRoutes() {
         {LANDING_PAGES.map(page => (
           <Route key={page.path} path={page.path}><Landing page={page} /></Route>
         ))}
+        <Route path="/terms" component={Terms} />
         <Route path="/privacy" component={PrivacyPolicy} />
         <Route path="/privacy-policy" component={PrivacyPolicy} />
         <Route component={NotFound} />

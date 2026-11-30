@@ -83,3 +83,7 @@
 .lp-method li { padding: 1.1rem 1.2rem; border-radius: 16px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); }
 .lp-method h3 { font-family: 'Rubik', 'Heebo', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--h-accent); }
 .lp-method p { margin-top: 0.4rem; line-height: 1.6; color: var(--h-on-dark); }
+
+/* Link from the money-back commitment to the terms. */
+.lp-terms { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.lp-foot .flex { flex-wrap: wrap; }
