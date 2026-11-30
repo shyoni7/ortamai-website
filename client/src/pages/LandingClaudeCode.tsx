@@ -164,7 +164,7 @@ function LeadForm({ id, onVisible }: { id: string; onVisible: (visible: boolean)
             {errors.phone && <p id={`${id}-phone-err`} className="crs-error">{errors.phone}</p>}
           </div>
           <button type="submit" className="h-btn h-btn-accent crs-btn-block" aria-busy={submit.isPending}>
-            {submit.isPending ? 'שולח...' : 'חזרו אליי עם הפרטים'}
+            {submit.isPending ? 'שולח...' : 'שריינו לי מקום'}
             {!submit.isPending && <ArrowLeft className="w-4 h-4" aria-hidden="true" />}
           </button>
           {failed && (
@@ -442,7 +442,7 @@ export default function LandingClaudeCode() {
         <span>נפתח ב-{COHORT.startDate}</span>
         <span className="h-btn h-btn-accent">לשריון מקום</span>
       </a>
-      <AccessibilityWidget />
+      <AccessibilityWidget side="left" />
     </div>
   );
 }

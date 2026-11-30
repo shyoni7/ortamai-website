@@ -107,7 +107,11 @@ function ToggleRow({ icon, label, checked, onToggle }: ToggleRowProps) {
 
 // ─── Main Component ──────────────────────────────────────────────────────────
 
-export default function AccessibilityWidget() {
+/**
+ * `side` picks the corner the button floats in. Pages whose key fields sit on the
+ * right (the ad landing pages) put it on the left so it never covers them.
+ */
+export default function AccessibilityWidget({ side = 'right' }: { side?: 'right' | 'left' } = {}) {
   const { lang } = useLanguage();
   const isHe = lang === 'he';
 
@@ -139,7 +143,7 @@ export default function AccessibilityWidget() {
   }, []);
 
   return (
-    <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-[9999]">
+    <div className={`fixed bottom-4 md:bottom-6 z-[9999] ${side === 'left' ? 'left-4 md:left-6' : 'right-4 md:right-6'}`}>
       {/* ── Panel ── */}
       <AnimatePresence>
         {isOpen && (
@@ -161,12 +165,12 @@ export default function AccessibilityWidget() {
               exit={{ opacity: 0, x: 40, scale: 0.97 }}
               transition={{ type: 'spring', stiffness: 320, damping: 28 }}
               dir="rtl"
-              className="
-                absolute bottom-16 right-0
+              className={`
+                absolute bottom-16 ${side === 'left' ? 'left-0' : 'right-0'}
                 w-[300px] max-h-[80vh]
                 bg-white rounded-2xl shadow-2xl border border-gray-200
                 flex flex-col overflow-hidden
-              "
+              `}
               role="dialog"
               aria-modal="true"
               aria-label={isHe ? 'תפריט נגישות' : 'Accessibility menu'}
