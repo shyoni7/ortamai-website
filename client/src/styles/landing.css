@@ -134,3 +134,10 @@
   .lp-guarantee-chip.lp-chip-wide { display: flex; }
   .lp-guarantee-chip.lp-chip-narrow { display: none; }
 }
+
+/* Course details, in a light band right under the hero. */
+.lp-facts-band { background: #FFFFFF; border-bottom: 1px solid var(--h-line); }
+.lp-facts-band .lp-fact { background: var(--h-ground); border-color: var(--h-line); }
+.lp-facts-band .lp-fact svg { color: var(--h-accent-ink); }
+.lp-facts-band .lp-fact dd { color: var(--h-ink); }
+.lp-facts-band .lp-fact dt { color: var(--h-ink-2); }

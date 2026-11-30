@@ -235,7 +235,7 @@ export default function LandingClaudeCode() {
       <main id="main-content">
         {/* Hero */}
         <section aria-labelledby="lp-title" className="lp-hero">
-          <div className="mx-auto max-w-6xl px-5 sm:px-8 pt-7 pb-6 md:py-16 grid gap-5 lg:gap-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-center text-start">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8 pt-7 pb-8 md:py-16 grid gap-6 lg:gap-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-center text-start">
             <div>
               <p className="h-rise lp-eyebrow">
                 קורס Claude Code · נפתח ב-{COHORT.startDate}
@@ -244,32 +244,23 @@ export default function LandingClaudeCode() {
                 בונים מוצר אמיתי עם קלוד קוד!
                 <span className="lp-h1-sub">בלי לכתוב שורת קוד אחת.</span>
               </h1>
-              {/* Phone: one short line, so the form stays on the first screen. */}
-              <p className="h-rise h-rise-2 mt-3 text-lg leading-snug md:hidden" style={{ color: 'var(--h-on-dark)' }}>
-                6 מפגשים מעשיים בכיתה, ב{COHORT.area}.
-              </p>
-              <p className="h-rise h-rise-2 mt-5 text-xl leading-relaxed max-w-[52ch] hidden md:block" style={{ color: 'var(--h-on-dark)' }}>
-                6 מפגשים מעשיים בכיתה, ב{COHORT.area}. עובדים בשלבים, בשיטה מסודרת, ויוצרים תוצרים חיים ועובדים לאורך כל הקורס.
-              </p>
-              <p className="h-rise h-rise-3 lp-guarantee-chip lp-chip-wide mt-6">
-                <ShieldCheck className="w-5 h-5 shrink-0" aria-hidden="true" />
-                <span><strong>לא בנית, לא שילמת.</strong> החזר כספי מלא אם לא יצאתם עם פרויקט עובד, <a href="/terms#guarantee" target="_blank" rel="noopener" className="lp-terms">בהתאם לתקנון ומדיניות הביטולים</a>.</span>
+              <p className="h-rise h-rise-2 mt-4 text-xl md:text-2xl leading-snug" style={{ color: 'var(--h-on-dark)' }}>
+                6 מפגשים מעשיים פרונטליים.
               </p>
             </div>
             <div id="lead" className="lp-anchor">
               <LeadForm id="lead-top" compact onVisible={v => setFormsVisible(p => ({ ...p, top: v }))} />
             </div>
-            {/* Phone and tablet: the commitment sits under the form. */}
-            <p className="lp-guarantee-chip lp-chip-narrow">
-              <ShieldCheck className="w-5 h-5 shrink-0" aria-hidden="true" />
-              <span><strong>לא בנית, לא שילמת.</strong> החזר כספי מלא אם לא יצאתם עם פרויקט עובד, <a href="/terms#guarantee" target="_blank" rel="noopener" className="lp-terms">בהתאם לתקנון ומדיניות הביטולים</a>.</span>
-            </p>
           </div>
-          <div className="mx-auto max-w-6xl px-5 sm:px-8 pb-8 md:pb-14">
+        </section>
+
+        {/* Course details: out of the hero, for whoever wants more. */}
+        <section aria-label="פרטי הקורס" className="lp-facts-band">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8 py-5 md:py-6">
             <dl className="lp-facts">
               {facts.map(f => (
                 <div key={f.label} className="lp-fact">
-                  <f.icon className="w-5 h-5 shrink-0" style={{ color: 'var(--h-accent)' }} aria-hidden="true" />
+                  <f.icon className="w-5 h-5 shrink-0" aria-hidden="true" />
                   <div className="flex flex-col-reverse">
                     <dt>{f.label}</dt>
                     <dd>{f.value}</dd>
