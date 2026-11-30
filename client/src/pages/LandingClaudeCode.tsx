@@ -193,9 +193,6 @@ function LeadForm({ id, onVisible, compact = false }: {
               השליחה לא הצליחה. נסו שוב, או התקשרו אלינו: <a href="tel:+972523381822" dir="ltr" className="underline">052-338-1822</a>
             </p>
           )}
-          <p className="text-sm text-center leading-relaxed" style={{ color: 'var(--h-ink-2)' }}>
-            בלי תשלום באתר. השארת הפרטים אינה מחייבת.
-          </p>
         </form>
       )}
     </div>
