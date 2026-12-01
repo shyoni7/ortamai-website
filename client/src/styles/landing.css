@@ -150,3 +150,9 @@
 .lp-voice { display: flex; flex-direction: column; }
 .lp-voice blockquote { flex: 1; }
 .lp-voice-lead { font-size: clamp(1.3rem, 2.3vw, 1.65rem); }
+
+/* Three in a row on wide screens: a slightly smaller lead line and tighter cards. */
+@media (min-width: 1024px) {
+  .lp-voice { padding: 1.75rem; }
+  .lp-voice-lead { font-size: 1.35rem; }
+}
