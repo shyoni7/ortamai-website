@@ -62,6 +62,15 @@ const TESTIMONIALS = [
       'יוני זמין, קשוב ומקצועי, ויודע להנגיש גם נושאים מורכבים בצורה ברורה.',
     ],
   },
+  {
+    name: 'הילה',
+    role: 'בנק לאומי',
+    lead: 'יוני הצליח להפוך את הלמידה לחוויה מהנה, נגישה ומעשירה',
+    more: [
+      'העביר את החומר בצורה קלילה, כיפית ומעניינת, תוך יצירת אווירה נעימה ומעודדת למידה.',
+      'מעבר למקצועיות ולידע הרב, בלט במיוחד היחס האישי והתחושה שיש תמיד למי לפנות.',
+    ],
+  },
 ];
 
 const METHOD = [
@@ -340,7 +349,7 @@ export default function LandingClaudeCode() {
             <h2 id="lp-voices" className="text-sm md:text-base font-semibold" style={{ color: 'var(--h-accent-ink)' }}>
               בוגרים מספרים
             </h2>
-            <div className="mt-4 grid gap-5 md:grid-cols-2">
+            <div className="mt-4 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {TESTIMONIALS.map(t => (
                 <figure key={t.name} className="lp-voice">
                   <blockquote>
