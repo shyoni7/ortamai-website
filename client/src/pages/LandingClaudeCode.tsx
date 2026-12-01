@@ -53,6 +53,15 @@ const TESTIMONIALS = [
       'יוני מנגיש את העולם הטכנולוגי בצורה פשוטה, ברורה ומעשית.',
     ],
   },
+  {
+    name: 'מעיין כהן',
+    role: 'בנק לאומי',
+    lead: 'התוכן היה מעניין ורלוונטי, ובכל מפגש יצאתי עם משהו חדש לעבוד איתו',
+    more: [
+      'מעבר לבניית אתרים עם Claude Code, למדתי לחבר את האתר למאגרי מידע שונים ולגרום למידע לעבוד.',
+      'יוני זמין, קשוב ומקצועי, ויודע להנגיש גם נושאים מורכבים בצורה ברורה.',
+    ],
+  },
 ];
 
 const METHOD = [
@@ -327,11 +336,11 @@ export default function LandingClaudeCode() {
 
         {/* Graduates */}
         <section aria-labelledby="lp-voices" className="lp-voices py-12 md:py-16">
-          <div className="mx-auto max-w-4xl px-5 sm:px-8 text-start">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8 text-start">
             <h2 id="lp-voices" className="text-sm md:text-base font-semibold" style={{ color: 'var(--h-accent-ink)' }}>
               בוגרים מספרים
             </h2>
-            <div className="mt-4 grid gap-6">
+            <div className="mt-4 grid gap-5 md:grid-cols-2">
               {TESTIMONIALS.map(t => (
                 <figure key={t.name} className="lp-voice">
                   <blockquote>
