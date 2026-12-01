@@ -145,3 +145,8 @@
 /* In the hero the commitment is a single line, so it hugs its text. */
 .lp-hero .lp-guarantee-chip { width: fit-content; max-width: 100%; }
 @media (max-width: 1023px) { .lp-hero .lp-guarantee-chip { margin-inline: auto; } }
+
+/* Several testimonials sit side by side: equal height, signature at the bottom. */
+.lp-voice { display: flex; flex-direction: column; }
+.lp-voice blockquote { flex: 1; }
+.lp-voice-lead { font-size: clamp(1.3rem, 2.3vw, 1.65rem); }
