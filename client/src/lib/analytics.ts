@@ -17,8 +17,13 @@ export function trackEvent(name: string, params: Params = {}) {
 /**
  * A form was submitted successfully. Reported to Google Analytics as generate_lead
  * and to Meta as Lead, so both ad platforms can optimise for enquiries.
+ *
+ * Meta also gets Schedule: its "get bookings" ad goal counts and optimises for that
+ * event ("website schedules"), and reserving a place in a course is the booking here.
  */
 export function trackLead(params: Params = {}) {
   trackEvent('generate_lead', params);
-  tags().fbq?.('track', 'Lead', params.course ? { content_name: String(params.course) } : {});
+  const detail = params.course ? { content_name: String(params.course) } : {};
+  tags().fbq?.('track', 'Lead', detail);
+  tags().fbq?.('track', 'Schedule', detail);
 }
