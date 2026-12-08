@@ -20,7 +20,7 @@ const COHORT = {
   startDate: '10.1.2027',
   day: 'ימי ראשון',
   hours: '17:00 עד 20:45',
-  area: 'אזור תל אביב',
+  area: 'תל אביב',
   seats: 'כ-20',
   price: '2,900',
   courseSlug: 'claude-code-mastery',
