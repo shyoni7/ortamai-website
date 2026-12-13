@@ -70,8 +70,8 @@ export const COURSES_FAQ: Faq[] = [
   {
     q: { he: 'אפשר לנסות שיעור אחד לפני שנרשמים לקורס מלא?', en: 'Can I try a single lesson before a full course?' },
     a: {
-      he: 'כן. יש שיעורים קבוצתיים בתשלום לפי מפגש, בלי התחייבות: "בונים אתר עם AI" ו"בוא ניצור ביחד" ב-450 ש"ח למפגש, ושיעור פרטי "Claude Code אחד-על-אחד" ב-550 ש"ח.',
-      en: 'Yes. There are group lessons paid per session, with no commitment: "Build a Website with AI" and "Let\'s Create Together" at 450 ILS per session, and the private "Claude Code 1-on-1" lesson at 550 ILS.',
+      he: 'כן. יש שיעורים קבוצתיים בתשלום לפי מפגש, בלי התחייבות: "בונים אתר עם AI" ו"בוא ניצור ביחד" ב-450 ש"ח למפגש, ושיעורים פרטיים, "Claude Code אחד-על-אחד" ו"היכרות עם עולם ה-AI", ב-550 ש"ח לשיעור.',
+      en: 'Yes. There are group lessons paid per session, with no commitment: "Build a Website with AI" and "Let\'s Create Together" at 450 ILS per session, and private lessons, "Claude Code 1-on-1" and "Getting to Know AI", at 550 ILS per lesson.',
     },
   },
   {

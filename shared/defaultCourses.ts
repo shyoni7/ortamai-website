@@ -263,6 +263,32 @@ export const DEFAULT_COURSES: CatalogCourse[] = [
     visible: true,
   },
 
+  {
+    slug: "intro-ai-one-on-one",
+    section: "lessons",
+    title: "היכרות עם עולם ה-AI",
+    titleEn: "Getting to Know AI",
+    subtitle: "שיעור אישי למי שרוצה להתחיל, בקצב שלך",
+    subtitleEn: "A personal lesson for getting started, at your own pace",
+    description:
+      "שיעור פרטי אחד-על-אחד להיכרות עם עולם ה-AI: מכירים את הכלים המרכזיים, לומדים לכתוב בקשות טובות, ומתרגלים על משימות מהיום-יום שלכם. בלי רקע טכני.",
+    descriptionEn:
+      "A private 1-on-1 lesson introducing the world of AI: get to know the main tools, learn to write good prompts, and practice on your own everyday tasks. No technical background needed.",
+    highlights:
+      "שיעור פרטי בקצב שלך\nבלי רקע טכני, מתחילים מאפס\nתרגול על משימות מהיום-יום שלך",
+    highlightsEn:
+      "A private lesson at your own pace\nNo technical background, starting from zero\nPractice on your own everyday tasks",
+    price: 550,
+    originalPrice: null,
+    priceUnit: "lesson",
+    badge: "1 על 1",
+    badgeEn: "1-on-1",
+    audience: null,
+    audienceEn: null,
+    sortOrder: 4,
+    visible: true,
+  },
+
   // ─── Section 3: subsidized community tracks (eligibility check, not booking) ───
   {
     slug: "subsidized-business-reservists",
@@ -304,7 +330,7 @@ export const DEFAULT_COURSES: CatalogCourse[] = [
       "כל הקורס במחיר סמלי\nכלים לעבודה ולפרנסה\nליווי צמוד לאורך כל הדרך",
     highlightsEn:
       "The entire course at a symbolic price\nTools for work and income\nClose guidance all the way",
-    price: 550,
+    price: 750,
     originalPrice: null,
     priceUnit: "course",
     badge: "מסובסד",
@@ -329,7 +355,7 @@ export const DEFAULT_COURSES: CatalogCourse[] = [
       "המקצוע החם של עולם ה-AI\nמהיסודות ועד סוכנים עובדים\nפתיחת דלת לקריירה בהייטק",
     highlightsEn:
       "The hottest profession in AI\nFrom fundamentals to working agents\nA door-opener to a tech career",
-    price: 550,
+    price: 750,
     originalPrice: null,
     priceUnit: "course",
     badge: "מסובסד",

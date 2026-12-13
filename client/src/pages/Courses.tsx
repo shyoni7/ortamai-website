@@ -28,6 +28,7 @@ const CARD_ICONS: Record<string, React.ElementType> = {
   'ai-filmmaker-studio': Clapperboard,
   'build-website-ai': Globe,
   'claude-code-one-on-one': UserRound,
+  'intro-ai-one-on-one': UserRound,
   'create-together-media': Palette,
 };
 const SECTION_ICONS: Record<string, React.ElementType> = {
@@ -160,7 +161,7 @@ export default function Courses() {
                 ? 'רוצים לטעום לפני שקופצים לקורס מלא? מפגש אחד, בתשלום לפי מפגש, בלי התחייבות'
                 : 'Want a taste before a full course? A single session, pay per lesson, no commitment'}
             />
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
               {lessons.map(course => (
                 <CourseCard key={course.slug} course={course} isRtl={isRtl}
                   onOrder={() => setOrderTarget({ course, type: 'booking' })} />
