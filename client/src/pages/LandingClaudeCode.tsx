@@ -17,8 +17,8 @@ import '@/styles/landing.css';
  */
 
 const COHORT = {
-  startDate: '10.1.2027',
-  day: 'ימי ראשון',
+  startDate: '11.1.2027',
+  day: 'ימי שני',
   hours: '17:00 עד 20:45',
   area: 'תל אביב',
   seats: 'כ-20',
