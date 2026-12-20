@@ -156,3 +156,9 @@
   .lp-voice { padding: 1.75rem; }
   .lp-voice-lead { font-size: 1.35rem; }
 }
+
+/* Privacy consent under the lead form fields. */
+.lp-consent { display: flex; align-items: flex-start; gap: 0.6rem; }
+.lp-consent input { width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; flex: none; accent-color: var(--h-accent-ink); cursor: pointer; }
+.lp-consent label { font-size: 0.875rem; line-height: 1.5; color: var(--h-ink-2); cursor: pointer; }
+.lp-consent a { color: var(--h-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }

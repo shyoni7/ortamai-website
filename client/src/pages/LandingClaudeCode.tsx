@@ -125,7 +125,8 @@ function LeadForm({ id, onVisible, compact = false }: {
   compact?: boolean;
 }) {
   const [form, setForm] = useState({ name: '', phone: '' });
-  const [errors, setErrors] = useState<{ name?: string; phone?: string }>({});
+  const [errors, setErrors] = useState<{ name?: string; phone?: string; consent?: string }>({});
+  const [consent, setConsent] = useState(false);
   const [done, setDone] = useState(false);
   const [failed, setFailed] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -152,6 +153,7 @@ function LeadForm({ id, onVisible, compact = false }: {
     const next: typeof errors = {};
     if (form.name.trim().length < 2) next.name = 'נא להזין שם';
     if (form.phone.replace(/\D/g, '').length < 9) next.phone = 'נא להזין מספר טלפון מלא';
+    if (!consent) next.consent = 'יש לאשר את מדיניות הפרטיות';
     setErrors(next);
     if (Object.keys(next).length > 0) return;
     setFailed(false);
@@ -201,6 +203,17 @@ function LeadForm({ id, onVisible, compact = false }: {
               aria-invalid={!!errors.phone} aria-describedby={errors.phone ? `${id}-phone-err` : undefined}
               onChange={e => { setForm(p => ({ ...p, phone: e.target.value })); setErrors(p => ({ ...p, phone: undefined })); }} />
             {errors.phone && <p id={`${id}-phone-err`} className="crs-error">{errors.phone}</p>}
+          </div>
+          <div>
+            <div className="lp-consent">
+              <input id={`${id}-consent`} type="checkbox" checked={consent}
+                aria-invalid={!!errors.consent} aria-describedby={errors.consent ? `${id}-consent-err` : undefined}
+                onChange={e => { setConsent(e.target.checked); setErrors(p => ({ ...p, consent: undefined })); }} />
+              <label htmlFor={`${id}-consent`}>
+                אני מאשר/ת את <a href="/privacy" target="_blank" rel="noopener">מדיניות הפרטיות</a> ומסכים/ה שהמידע שאני מספק/ת יישמר בהתאם לדרישות החוק
+              </label>
+            </div>
+            {errors.consent && <p id={`${id}-consent-err`} className="crs-error">{errors.consent}</p>}
           </div>
           <button type="submit" className="h-btn h-btn-accent crs-btn-block" aria-busy={submit.isPending}>
             {submit.isPending ? 'שולח...' : 'שריינו לי מקום'}
