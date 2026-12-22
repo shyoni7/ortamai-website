@@ -722,6 +722,304 @@ export const COURSE_SYLLABI: CourseSyllabus[] = [
       },
     ],
   },
+  {
+    slug: "ai-agents-automation",
+    sessionCount: 10,
+    hoursPerSession: 5,
+    totalHours: 50,
+    format: {
+      he: "פרונטלי, בכיתה",
+      en: "In person, in class",
+    },
+    intro: {
+      he: "עשרה מפגשים מעשיים שבהם לומדים לבנות סוכני AI ואוטומציות לעסק עם Claude ו-n8n. מתחילים מאפס, בלי רקע בתכנות, ובכל מפגש בונים תהליך עובד. בסוף הקורס כל משתתף מעלה לאוויר סוכן או אוטומציה לתהליך אמיתי מהעסק שלו.",
+      en: "Ten hands-on sessions on building AI agents and automations for a business with Claude and n8n. We start from zero, with no programming background, and every session ends with a working process. By the end, each participant puts a live agent or automation on a real process from their own business.",
+    },
+    audience: {
+      he: [
+        "בעלי עסקים שרוצים לחסוך עבודה ידנית חוזרת",
+        "מנהלי תפעול, שירות ושיווק",
+        "מי שרוצה סוכן שעונה ללקוחות, מתאם ומעדכן",
+        "מי שמתחיל מאפס: אין צורך ברקע בתכנות",
+      ],
+      en: [
+        "Business owners who want to cut repetitive manual work",
+        "Operations, service and marketing managers",
+        "Anyone who wants an agent that answers customers, schedules and updates",
+        "Complete beginners: no programming background needed",
+      ],
+    },
+    outcomes: {
+      he: [
+        "סוכן או אוטומציה שעובדים באוויר על תהליך אמיתי מהעסק",
+        "יכולת לבנות אוטומציות ב-n8n ולחבר אליהן את הכלים של העסק",
+        "יכולת לבנות סוכן AI עם Claude: הנחיות, כלים, זיכרון וידע של העסק",
+        "שיטת עבודה: למפות תהליך, לבנות, לבדוק ולתחזק",
+      ],
+      en: [
+        "A live agent or automation running on a real process from your business",
+        "The ability to build automations in n8n and connect your business tools to them",
+        "The ability to build an AI agent with Claude: instructions, tools, memory and business knowledge",
+        "A working method: map a process, build, test and maintain",
+      ],
+    },
+    requirements: {
+      he: [
+        "מחשב נייד אישי",
+        "מנוי Claude בתשלום וחשבון n8n. המנויים נרכשים בנפרד על ידי המשתתף ואינם כלולים במחיר הקורס",
+        "אין צורך בניסיון קודם בתכנות או באוטומציות",
+      ],
+      en: [
+        "A personal laptop",
+        "A paid Claude subscription and an n8n account. Both are purchased separately by the participant and are not included in the course price",
+        "No prior experience with programming or automation is needed",
+      ],
+    },
+    sessions: [
+      {
+        title: {
+          he: "יסודות: אוטומציה, סוכן AI ומה שביניהם",
+          en: "Foundations: automation, AI agents and everything in between",
+        },
+        topics: {
+          he: [
+            "ההבדל בין צ'אט, אוטומציה וסוכן AI",
+            "מיפוי התהליכים בעסק ובחירת התהליך הראשון",
+            "היכרות עם Claude: הנחיות, הקשר ופרויקטים",
+            "היכרות עם n8n: סביבת העבודה והמושגים",
+          ],
+          en: [
+            "The difference between a chat, an automation and an AI agent",
+            "Mapping your business processes and choosing the first one",
+            "Getting to know Claude: instructions, context and projects",
+            "Getting to know n8n: the workspace and the core concepts",
+          ],
+        },
+        practice: {
+          he: "מפת תהליכים של העסק ואוטומציה ראשונה שעובדת",
+          en: "A process map of your business and a first working automation",
+        },
+      },
+      {
+        title: {
+          he: "n8n מהיסוד: טריגרים, צמתים ונתונים",
+          en: "n8n from the ground up: triggers, nodes and data",
+        },
+        topics: {
+          he: [
+            "טריגרים: מה מפעיל את התהליך",
+            "צמתים וזרימת נתונים בין שלב לשלב",
+            "תנאים, פיצולים ומיזוגים",
+            "איך קוראים הרצה ומאתרים תקלה",
+          ],
+          en: [
+            "Triggers: what starts the process",
+            "Nodes and how data flows from step to step",
+            "Conditions, branches and merges",
+            "How to read an execution and find a fault",
+          ],
+        },
+        practice: {
+          he: "אוטומציה שקולטת טופס פנייה, שולחת הודעה ומעדכנת גיליון",
+          en: "An automation that receives an inquiry form, sends a message and updates a sheet",
+        },
+      },
+      {
+        title: {
+          he: "מחברים את הכלים של העסק",
+          en: "Connecting your business tools",
+        },
+        topics: {
+          he: [
+            "חיבור חשבונות והרשאות בצורה בטוחה",
+            "מייל, יומן, גיליונות ומסמכים",
+            "Webhooks ו-API: חיבור לכל מערכת שאין לה צומת מוכן",
+            "עבודה מול מערכת ניהול לקוחות (CRM)",
+          ],
+          en: [
+            "Connecting accounts and permissions safely",
+            "Email, calendar, sheets and documents",
+            "Webhooks and APIs: connecting any system without a ready-made node",
+            "Working with a CRM",
+          ],
+        },
+        practice: {
+          he: "ליד חדש נרשם בגיליון, מקבל מייל ונקבעת לו תזכורת ביומן",
+          en: "A new lead is logged in a sheet, gets an email and a calendar reminder is set",
+        },
+      },
+      {
+        title: {
+          he: "Claude בתוך האוטומציה",
+          en: "Claude inside the automation",
+        },
+        topics: {
+          he: [
+            "חיבור Claude ל-n8n",
+            "כתיבת הנחיות למשימות עסקיות",
+            "סיווג, סיכום וחילוץ מידע מטקסט ומקבצים",
+            "פלט מובנה שהשלבים הבאים יכולים להשתמש בו",
+          ],
+          en: [
+            "Connecting Claude to n8n",
+            "Writing instructions for business tasks",
+            "Classifying, summarizing and extracting information from text and files",
+            "Structured output the next steps can use",
+          ],
+        },
+        practice: {
+          he: "אוטומציה שממיינת פניות נכנסות ומנסחת טיוטת תשובה",
+          en: "An automation that sorts incoming inquiries and drafts a reply",
+        },
+      },
+      {
+        title: {
+          he: "בונים את הסוכן הראשון",
+          en: "Building the first agent",
+        },
+        topics: {
+          he: [
+            "מבנה של סוכן: הנחיית מערכת, כלים וזיכרון",
+            "מתי צריך סוכן ומתי מספיקה אוטומציה",
+            "נותנים לסוכן כלים: חיפוש, שליפת מידע וביצוע פעולה",
+            "מגדירים גבולות: מה מותר לסוכן ומה לא",
+          ],
+          en: [
+            "Anatomy of an agent: system instructions, tools and memory",
+            "When you need an agent and when an automation is enough",
+            "Giving the agent tools: search, data retrieval and taking action",
+            "Setting boundaries: what the agent may and may not do",
+          ],
+        },
+        practice: {
+          he: "סוכן שעונה על שאלות ומבצע פעולה אחת בשם העסק",
+          en: "An agent that answers questions and performs one action on behalf of the business",
+        },
+      },
+      {
+        title: {
+          he: "סוכן שמכיר את העסק",
+          en: "An agent that knows your business",
+        },
+        topics: {
+          he: [
+            "בסיס ידע: מסמכים, מחירון ושאלות נפוצות",
+            "איך הסוכן שולף תשובה מתוך המסמכים",
+            "עדכון שוטף של הידע",
+            "איך מונעים תשובות מומצאות",
+          ],
+          en: [
+            "A knowledge base: documents, price list and FAQ",
+            "How the agent retrieves an answer from your documents",
+            "Keeping the knowledge up to date",
+            "How to prevent made-up answers",
+          ],
+        },
+        practice: {
+          he: "סוכן שעונה ללקוחות לפי המסמכים של העסק שלכם",
+          en: "An agent that answers customers from your own business documents",
+        },
+      },
+      {
+        title: {
+          he: "סוכן שירות ותיאום",
+          en: "A service and scheduling agent",
+        },
+        topics: {
+          he: [
+            "ערוצי שיחה: וואטסאפ, מייל וצ'אט באתר",
+            "תיאום פגישות מול היומן",
+            "העברה לנציג אנושי בזמן הנכון",
+            "תיעוד השיחה ועדכון מערכת הלקוחות",
+          ],
+          en: [
+            "Conversation channels: WhatsApp, email and website chat",
+            "Scheduling meetings against the calendar",
+            "Handing over to a human at the right moment",
+            "Logging the conversation and updating the CRM",
+          ],
+        },
+        practice: {
+          he: "סוכן שמתאם פגישה ומעדכן את היומן ואת הגיליון",
+          en: "An agent that schedules a meeting and updates the calendar and the sheet",
+        },
+      },
+      {
+        title: {
+          he: "תהליכים מתקדמים",
+          en: "Advanced workflows",
+        },
+        topics: {
+          he: [
+            "תהליכים מרובי שלבים ותתי תהליכים",
+            "לולאות ועיבוד רשימות",
+            "תזמון, דוחות וסיכומים אוטומטיים",
+            "אישור אנושי בתוך התהליך",
+            "כמה סוכנים שעובדים יחד",
+          ],
+          en: [
+            "Multi-step workflows and sub-workflows",
+            "Loops and list processing",
+            "Scheduling, reports and automatic summaries",
+            "Human approval inside the workflow",
+            "Several agents working together",
+          ],
+        },
+        practice: {
+          he: "דוח שבועי אוטומטי, ואפיון פרויקט הגמר",
+          en: "An automatic weekly report, and the capstone project spec",
+        },
+      },
+      {
+        title: {
+          he: "אמינות, אבטחה ועלויות",
+          en: "Reliability, security and costs",
+        },
+        topics: {
+          he: [
+            "טיפול בשגיאות והתראות כשמשהו נשבר",
+            "בדיקות לפני שעולים לאוויר",
+            "פרטיות, אבטחת מידע ושמירה על סודות",
+            "מעקב אחר שימוש ושליטה בעלויות",
+          ],
+          en: [
+            "Error handling and alerts when something breaks",
+            "Testing before going live",
+            "Privacy, data security and keeping secrets safe",
+            "Tracking usage and controlling costs",
+          ],
+        },
+        practice: {
+          he: "בונים את פרויקט הגמר ומוסיפים לו בדיקות והתראות",
+          en: "Building the capstone project and adding tests and alerts to it",
+        },
+      },
+      {
+        title: {
+          he: "פרויקט גמר: מהתהליך בעסק לסוכן באוויר",
+          en: "Capstone: from a business process to a live agent",
+        },
+        topics: {
+          he: [
+            "בנייה מודרכת של פרויקט הגמר, עם ליווי אישי",
+            "בדיקות, ליטוש ועלייה לאוויר",
+            "הצגת הפרויקטים וקבלת משוב",
+            "מה הלאה: תחזוקה, שיפור והתהליך הבא",
+          ],
+          en: [
+            "Guided capstone build, with personal support",
+            "Testing, polish and going live",
+            "Project presentations and feedback",
+            "What next: maintenance, improvement and the next process",
+          ],
+        },
+        practice: {
+          he: "סוכן או אוטומציה שעובדים באוויר בעסק שלכם",
+          en: "A live agent or automation running in your business",
+        },
+      },
+    ],
+  },
 ];
 
 export function getSyllabus(slug: string): CourseSyllabus | undefined {
