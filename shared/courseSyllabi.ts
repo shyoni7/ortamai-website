@@ -4,6 +4,8 @@
  * this file holds only the detailed program shown on /courses/:slug.
  */
 
+import { CATALOG_SYLLABI } from "./catalogSyllabi";
+
 export interface Bilingual<T = string> {
   he: T;
   en: T;
@@ -13,8 +15,8 @@ export interface SyllabusSession {
   title: Bilingual;
   /** What the session covers. */
   topics: Bilingual<string[]>;
-  /** The hands-on outcome of the session. */
-  practice: Bilingual;
+  /** The hands-on outcome of the session. Omitted for catalog topics. */
+  practice?: Bilingual;
   /** Hours of this unit, when units differ in length (module-based courses). */
   hours?: number;
 }
@@ -24,8 +26,11 @@ export interface CourseSyllabus {
   sessionCount: number;
   hoursPerSession: number;
   totalHours: number;
-  /** "module": the program is split into modules of different lengths rather than equal sessions. */
-  unit?: "session" | "module";
+  /**
+   * "module": the program is split into modules of different lengths rather than equal sessions.
+   * "topic": a list of study topics with total hours only (courses taken from the PDF catalog).
+   */
+  unit?: "session" | "module" | "topic";
   format: Bilingual;
   intro: Bilingual;
   audience: Bilingual<string[]>;
@@ -1020,6 +1025,7 @@ export const COURSE_SYLLABI: CourseSyllabus[] = [
       },
     ],
   },
+  ...CATALOG_SYLLABI,
 ];
 
 export function getSyllabus(slug: string): CourseSyllabus | undefined {

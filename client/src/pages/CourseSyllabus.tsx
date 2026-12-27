@@ -103,14 +103,23 @@ export default function CourseSyllabus() {
 
   const modular = syllabus.unit === 'module';
   const faq = SYLLABUS_FAQ[syllabus.slug];
-  const facts = [
-    { value: String(syllabus.sessions.length), label: modular ? (he ? 'מודולים' : 'modules') : (he ? 'מפגשים' : 'sessions') },
-    { value: String(syllabus.totalHours), label: he ? 'שעות לימוד' : 'hours of study' },
-    modular
-      ? { value: he ? 'פרויקט גמר' : 'Capstone', label: he ? 'על מקרה אמיתי' : 'on a real case' }
-      : { value: he ? `${syllabus.hoursPerSession} שעות` : `${syllabus.hoursPerSession} hours`, label: he ? 'כל מפגש' : 'per session' },
-    { value: he ? 'פרונטלי' : 'In person', label: he ? 'לימוד בכיתה' : 'classroom teaching' },
-  ];
+  // Catalog courses list study topics and total hours only.
+  const topical = syllabus.unit === 'topic';
+  const facts = topical
+    ? [
+        { value: String(syllabus.sessions.length), label: he ? 'נושאי לימוד' : 'study topics' },
+        { value: String(syllabus.totalHours), label: he ? 'שעות אקדמיות' : 'academic hours' },
+        { value: he ? 'בהתאמה' : 'Tailored', label: he ? 'לצורכי הארגון' : 'to the organization' },
+        { value: he ? 'גמיש' : 'Flexible', label: he ? 'פרונטלי, היברידי או מקוון' : 'in person, hybrid or online' },
+      ]
+    : [
+        { value: String(syllabus.sessions.length), label: modular ? (he ? 'מודולים' : 'modules') : (he ? 'מפגשים' : 'sessions') },
+        { value: String(syllabus.totalHours), label: he ? 'שעות לימוד' : 'hours of study' },
+        modular
+          ? { value: he ? 'פרויקט גמר' : 'Capstone', label: he ? 'על מקרה אמיתי' : 'on a real case' }
+          : { value: he ? `${syllabus.hoursPerSession} שעות` : `${syllabus.hoursPerSession} hours`, label: he ? 'כל מפגש' : 'per session' },
+        { value: he ? 'פרונטלי' : 'In person', label: he ? 'לימוד בכיתה' : 'classroom teaching' },
+      ];
 
   const cta = hasPrice ? (he ? 'הזמנת מקום' : 'Book a Spot') : (he ? 'צרו קשר לפרטים' : 'Contact us for details');
 
@@ -205,20 +214,26 @@ export default function CourseSyllabus() {
                     <span className="syl-num" aria-hidden="true">{i + 1}</span>
                     <div>
                       <p className="text-sm font-semibold mb-1" style={{ color: 'var(--h-ink-2)' }}>
-                        {he
-                          ? `${modular ? 'מודול' : 'מפגש'} ${i + 1} · ${s.hours ?? syllabus.hoursPerSession} שעות`
-                          : `${modular ? 'Module' : 'Session'} ${i + 1} · ${s.hours ?? syllabus.hoursPerSession} hours`}
+                        {topical
+                          ? (he ? `נושא ${i + 1}` : `Topic ${i + 1}`)
+                          : he
+                            ? `${modular ? 'מודול' : 'מפגש'} ${i + 1} · ${s.hours ?? syllabus.hoursPerSession} שעות`
+                            : `${modular ? 'Module' : 'Session'} ${i + 1} · ${s.hours ?? syllabus.hoursPerSession} hours`}
                       </p>
-                      <h3 className="text-xl md:text-2xl font-bold leading-snug mb-4" style={{ color: 'var(--h-ink)' }}>
+                      <h3 className={`text-xl md:text-2xl font-bold leading-snug ${s.topics[lang].length > 0 || s.practice ? 'mb-4' : ''}`} style={{ color: 'var(--h-ink)' }}>
                         {s.title[lang]}
                       </h3>
-                      <ul className="space-y-2 list-disc ps-5 leading-relaxed" style={{ color: 'var(--h-ink-2)' }}>
-                        {s.topics[lang].map(t => <li key={t}>{t}</li>)}
-                      </ul>
-                      <p className="syl-practice">
-                        <strong>{he ? 'יוצאים עם: ' : 'You leave with: '}</strong>
-                        {s.practice[lang]}
-                      </p>
+                      {s.topics[lang].length > 0 && (
+                        <ul className="space-y-2 list-disc ps-5 leading-relaxed" style={{ color: 'var(--h-ink-2)' }}>
+                          {s.topics[lang].map(t => <li key={t}>{t}</li>)}
+                        </ul>
+                      )}
+                      {s.practice && (
+                        <p className="syl-practice">
+                          <strong>{he ? 'יוצאים עם: ' : 'You leave with: '}</strong>
+                          {s.practice[lang]}
+                        </p>
+                      )}
                     </div>
                   </li>
                 ))}
@@ -252,12 +267,20 @@ export default function CourseSyllabus() {
                     ? 'בלי תשלום באתר. משאירים פרטים ואנחנו חוזרים אליכם לתיאום.'
                     : 'No online payment. Leave your details and we get back to you.'}
                 </p>
-                <div className="mt-6 pt-6 border-t" style={{ borderColor: 'var(--h-line)' }}>
-                  <h2 className="text-base font-bold mb-3" style={{ color: 'var(--h-ink)' }}>
-                    {he ? 'מה צריך להביא' : 'What you need'}
-                  </h2>
-                  <CheckList items={syllabus.requirements[lang]} />
-                </div>
+                {syllabus.requirements[lang].length > 0 ? (
+                  <div className="mt-6 pt-6 border-t" style={{ borderColor: 'var(--h-line)' }}>
+                    <h2 className="text-base font-bold mb-3" style={{ color: 'var(--h-ink)' }}>
+                      {he ? 'מה צריך להביא' : 'What you need'}
+                    </h2>
+                    <CheckList items={syllabus.requirements[lang]} />
+                  </div>
+                ) : (
+                  <p className="mt-6 pt-6 border-t text-sm leading-relaxed" style={{ borderColor: 'var(--h-line)', color: 'var(--h-ink-2)' }}>
+                    {he
+                      ? 'הקורס ניתן להתאמה מלאה לצורכי הארגון: היקף שעות, תכנים, רמת המשתתפים ופורמט ההדרכה (פרונטלי, היברידי או מקוון).'
+                      : 'The course can be fully adapted to the organization: hours, content, participant level and delivery format (in person, hybrid or online).'}
+                  </p>
+                )}
               </div>
             </aside>
           </div>
@@ -265,19 +288,21 @@ export default function CourseSyllabus() {
 
         {/* Audience + outcomes */}
         <section className="py-14 md:py-20" style={{ background: 'var(--h-paper)' }}>
-          <div className="mx-auto max-w-7xl px-5 sm:px-8 grid grid-cols-1 md:grid-cols-2 gap-12 text-start">
+          <div className={`mx-auto max-w-7xl px-5 sm:px-8 grid grid-cols-1 gap-12 text-start ${syllabus.outcomes[lang].length > 0 ? 'md:grid-cols-2' : ''}`}>
             <div>
               <h2 className="text-2xl md:text-3xl font-bold mb-6" style={{ color: 'var(--h-ink)' }}>
                 {he ? 'למי הקורס מתאים' : 'Who it is for'}
               </h2>
               <CheckList items={syllabus.audience[lang]} />
             </div>
-            <div>
-              <h2 className="text-2xl md:text-3xl font-bold mb-6" style={{ color: 'var(--h-ink)' }}>
-                {he ? 'עם מה יוצאים מהקורס' : 'What you leave with'}
-              </h2>
-              <CheckList items={syllabus.outcomes[lang]} />
-            </div>
+            {syllabus.outcomes[lang].length > 0 && (
+              <div>
+                <h2 className="text-2xl md:text-3xl font-bold mb-6" style={{ color: 'var(--h-ink)' }}>
+                  {he ? 'עם מה יוצאים מהקורס' : 'What you leave with'}
+                </h2>
+                <CheckList items={syllabus.outcomes[lang]} />
+              </div>
+            )}
           </div>
         </section>
 
@@ -287,7 +312,9 @@ export default function CourseSyllabus() {
         <section style={{ background: 'var(--h-dark)' }}>
           <div className="mx-auto max-w-7xl px-5 sm:px-8 py-14 md:py-20 text-start">
             <h2 className="text-white text-3xl md:text-4xl font-bold max-w-3xl leading-tight">
-              {he ? 'רוצים לשריין מקום במחזור הקרוב?' : 'Want a spot in the next class?'}
+              {topical
+                ? (he ? 'רוצים להתאים את הקורס לארגון שלכם?' : 'Want this course tailored to your organization?')
+                : (he ? 'רוצים לשריין מקום במחזור הקרוב?' : 'Want a spot in the next class?')}
             </h2>
             <button type="button" className="h-btn h-btn-accent mt-7" onClick={() => setOrdering(true)}>
               {cta}

@@ -186,6 +186,233 @@ export const DEFAULT_COURSES: CatalogCourse[] = [
     visible: true,
   },
 
+  // Courses from the ORTAM AI training catalog (PDF); price on request.
+  {
+    slug: "ai-advanced",
+    section: "courses",
+    title: "קורס AI מתקדם",
+    titleEn: "Advanced AI Course",
+    subtitle: "30 שעות. משימוש בסיסי לשליטה מתקדמת ב-AI",
+    subtitleEn: "30 hours. From basic use to advanced command of AI",
+    description:
+      "קורס המשך שלוקח את המשתתפים משימוש בסיסי לשליטה מתקדמת: אוטומציות, סוכני AI ובניית תהליכי עבודה חכמים.",
+    descriptionEn:
+      "A follow-up course that takes participants from basic use to advanced command: automations, AI agents and building smart workflows.",
+    highlights:
+      "הנדסת פרומפטים מתקדמת\nאוטומציות וסוכני AI עם n8n ו-Make\nפרויקט מסכם: תהליך עבודה אוטומטי",
+    highlightsEn:
+      "Advanced prompt engineering\nAutomations and AI agents with n8n and Make\nCapstone: an automated workflow",
+    price: 0,
+    originalPrice: null,
+    priceUnit: "course",
+    badge: "30 שעות",
+    badgeEn: "30 hours",
+    audience: null,
+    audienceEn: null,
+    sortOrder: 7,
+    visible: true,
+  },
+  {
+    slug: "soc-analyst",
+    section: "courses",
+    title: "קורס SOC Analyst בסייבר",
+    titleEn: "SOC Analyst Cyber Course",
+    subtitle: "120 שעות. מיסודות המחשוב ועד תגובה לאירועי סייבר",
+    subtitleEn: "120 hours. From computing foundations to cyber incident response",
+    description:
+      "מסלול מקיף ומעשי שמכשיר אנליסטים למרכזי SOC: מיסודות המחשוב והרשתות ועד ניטור, חקירה ותגובה לאירועי סייבר.",
+    descriptionEn:
+      "A comprehensive, hands-on track that trains analysts for SOC centers: from computing and networking foundations to monitoring, investigation and cyber incident response.",
+    highlights:
+      "עבודה עם מערכות SIEM ועם Wireshark\nחקירת אירועים: זיהוי, תיעדוף ותגובה\nסימולציות אירועים ומבחן מסכם",
+    highlightsEn:
+      "Working with SIEM systems and Wireshark\nIncident investigation: detection, triage and response\nIncident simulations and a final exam",
+    price: 0,
+    originalPrice: null,
+    priceUnit: "course",
+    badge: "120 שעות",
+    badgeEn: "120 hours",
+    audience: null,
+    audienceEn: null,
+    sortOrder: 8,
+    visible: true,
+  },
+  {
+    slug: "digital-forensics",
+    section: "courses",
+    title: "קורס Digital Forensics: זיהוי פלילי דיגיטלי",
+    titleEn: "Digital Forensics Course",
+    subtitle: "40 שעות. מהזירה הדיגיטלית ועד דוח הממצאים",
+    subtitleEn: "40 hours. From the digital scene to the findings report",
+    description:
+      "הכשרה מעשית בזיהוי פלילי דיגיטלי: איסוף ראיות, שחזור פעילות ותחקור מערכות לאחר אירוע סייבר, מהזירה הדיגיטלית ועד דוח הממצאים.",
+    descriptionEn:
+      "Hands-on training in digital forensics: collecting evidence, reconstructing activity and investigating systems after a cyber incident, from the digital scene to the findings report.",
+    highlights:
+      "איסוף ושימור ראיות\nחקירת דיסקים, זיכרון ורשת\nדוח ממצאים וחקירה מלאה במעבדה",
+    highlightsEn:
+      "Evidence collection and preservation\nDisk, memory and network investigation\nA findings report and a full lab investigation",
+    price: 0,
+    originalPrice: null,
+    priceUnit: "course",
+    badge: "40 שעות",
+    badgeEn: "40 hours",
+    audience: null,
+    audienceEn: null,
+    sortOrder: 9,
+    visible: true,
+  },
+  {
+    slug: "threat-hunting",
+    section: "courses",
+    title: "קורס Threat Hunting לאנשי סייבר",
+    titleEn: "Threat Hunting Course for Cyber Professionals",
+    subtitle: "40 שעות. מהגנה תגובתית לציד איומים יזום",
+    subtitleEn: "40 hours. From reactive defence to proactive threat hunting",
+    description:
+      "הכשרה מתקדמת בציד איומים: פיתוח היפותזות, חיפוש יזום של תוקפים ברשת הארגונית וזיהוי פעילות עוינת לפני שהיא מתפוצצת.",
+    descriptionEn:
+      "Advanced training in threat hunting: developing hypotheses, proactively searching for attackers in the organization's network and spotting hostile activity before it blows up.",
+    highlights:
+      "מודיעין איומים ו-MITRE ATT&CK\nבניית היפותזות ציד\nתרחישי ציד במעבדה ופרויקט מסכם",
+    highlightsEn:
+      "Threat intelligence and MITRE ATT&CK\nBuilding hunt hypotheses\nLab hunt scenarios and a capstone",
+    price: 0,
+    originalPrice: null,
+    priceUnit: "course",
+    badge: "40 שעות",
+    badgeEn: "40 hours",
+    audience: null,
+    audienceEn: null,
+    sortOrder: 10,
+    visible: true,
+  },
+  {
+    slug: "geo-ai-search",
+    section: "courses",
+    title: "קורס GEO: קידום אתרים במנועי הבינה המלאכותית",
+    titleEn: "GEO Course: Optimizing Websites for AI Engines",
+    subtitle: "80 שעות. להופיע בתשובות של ChatGPT, Claude, Gemini ו-Perplexity",
+    subtitleEn: "80 hours. Show up in the answers of ChatGPT, Claude, Gemini and Perplexity",
+    description:
+      "העולם עובר מחיפוש בגוגל לשאילתות במנועי AI. הקורס מלמד איך לגרום לעסק שלך להופיע בתשובות של ChatGPT, Claude, Gemini ו-Perplexity.",
+    descriptionEn:
+      "The world is moving from Google search to queries in AI engines. The course teaches how to get your business to appear in the answers of ChatGPT, Claude, Gemini and Perplexity.",
+    highlights:
+      "איך מנועי AI בוחרים מקורות\nתוכן, Schema וסמכות דיגיטלית\nפרויקט מעשי על אתר אמיתי",
+    highlightsEn:
+      "How AI engines choose sources\nContent, Schema and digital authority\nA hands-on project on a real website",
+    price: 0,
+    originalPrice: null,
+    priceUnit: "course",
+    badge: "80 שעות",
+    badgeEn: "80 hours",
+    audience: null,
+    audienceEn: null,
+    sortOrder: 11,
+    visible: true,
+  },
+  {
+    slug: "ai-hr-workers-committees",
+    section: "courses",
+    title: "קורס AI ייעודי למשאבי אנוש ולוועדי עובדים",
+    titleEn: "AI Course for HR and Workers' Committees",
+    subtitle: "20 שעות. מגיוס ועד תקשורת פנים ארגונית",
+    subtitleEn: "20 hours. From recruitment to internal communication",
+    description:
+      "הכשרה ממוקדת שמראה איך AI חוסך שעות עבודה בתהליכי HR וניהול ועד: מגיוס ועד תקשורת פנים ארגונית.",
+    descriptionEn:
+      "Focused training that shows how AI saves working hours in HR and committee management: from recruitment to internal communication.",
+    highlights:
+      "גיוס חכם ותקשורת פנים ארגונית\nניתוח סקרי עובדים ומשוב\nארגז כלים אישי לתפקיד",
+    highlightsEn:
+      "Smart recruitment and internal communication\nAnalyzing employee surveys and feedback\nA personal toolbox for the role",
+    price: 0,
+    originalPrice: null,
+    priceUnit: "course",
+    badge: "20 שעות",
+    badgeEn: "20 hours",
+    audience: null,
+    audienceEn: null,
+    sortOrder: 12,
+    visible: true,
+  },
+  {
+    slug: "copilot-adoption",
+    section: "courses",
+    title: "הטמעת Copilot לעובדים: הדרכה, ייעוץ ועבודה נכונה",
+    titleEn: "Copilot Adoption for Employees: Training, Consulting and Working Right",
+    subtitle: "40 שעות הטמעה ועוד 20 שעות ליווי צמוד",
+    subtitleEn: "40 hours of adoption training plus 20 hours of close support",
+    description:
+      "תוכנית הטמעה מלאה של Microsoft Copilot בארגון: 40 שעות הדרכה מעשית לעובדים ולמנהלים, ובנוסף 20 שעות ליווי צמוד להטמעה בשטח, בניית תרחישי שימוש ופתרון חסמים בזמן אמת.",
+    descriptionEn:
+      "A full Microsoft Copilot adoption program for the organization: 40 hours of hands-on training for employees and managers, plus 20 hours of close support for adoption in the field, building use cases and removing blockers in real time.",
+    highlights:
+      "Copilot ב-Word, PowerPoint, Excel, Outlook ו-Teams\nתרחישי שימוש לפי מחלקות ותפקידים\n20 שעות ליווי צמוד להטמעה",
+    highlightsEn:
+      "Copilot in Word, PowerPoint, Excel, Outlook and Teams\nUse cases by department and role\n20 hours of close adoption support",
+    price: 0,
+    originalPrice: null,
+    priceUnit: "course",
+    badge: "40 + 20 שעות",
+    badgeEn: "40 + 20 hours",
+    audience: null,
+    audienceEn: null,
+    sortOrder: 13,
+    visible: true,
+  },
+  {
+    slug: "financial-education-adults",
+    section: "courses",
+    title: "קורס חינוך פיננסי למבוגרים",
+    titleEn: "Financial Education Course for Adults",
+    subtitle: "30 שעות. ניהול כלכלת המשפחה בשילוב כלי AI",
+    subtitleEn: "30 hours. Managing family finances with AI tools",
+    description:
+      "קורס מעשי לניהול כלכלת המשפחה וקבלת החלטות פיננסיות נבונות, בשילוב כלי AI שהופכים את הניהול הפיננסי לפשוט ונגיש.",
+    descriptionEn:
+      "A practical course on managing family finances and making sound financial decisions, with AI tools that make financial management simple and accessible.",
+    highlights:
+      "תקציב משפחתי שעובד באמת\nפנסיה, ביטוחים והתנהלות מול הבנק\nכלי AI לניהול פיננסי",
+    highlightsEn:
+      "A family budget that really works\nPension, insurance and dealing with the bank\nAI tools for financial management",
+    price: 0,
+    originalPrice: null,
+    priceUnit: "course",
+    badge: "30 שעות",
+    badgeEn: "30 hours",
+    audience: null,
+    audienceEn: null,
+    sortOrder: 14,
+    visible: true,
+  },
+  {
+    slug: "financial-education-youth",
+    section: "courses",
+    title: "קורס חינוך פיננסי בעולמות ה-AI לבני נוער",
+    titleEn: "Financial Education in the AI World for Teens",
+    subtitle: "60 שעות. מתקציב אישי ועד יזמות ראשונה",
+    subtitleEn: "60 hours. From a personal budget to a first venture",
+    description:
+      "תוכנית חווייתית שמלמדת בני נוער לנהל כסף בחוכמה בעזרת כלי AI: מתקציב אישי ועד יזמות ראשונה. התוכנית מבוססת על תפיסת החינוך הפיננסי בעידן הבינה המלאכותית.",
+    descriptionEn:
+      "An experiential program that teaches teens to manage money wisely with AI tools: from a personal budget to a first venture. The program is based on the approach of financial education in the age of artificial intelligence.",
+    highlights:
+      "תקציב אישי, חיסכון וצרכנות נבונה\nכלי AI לניהול כסף\nיזמות צעירה וסימולציות מעשיות",
+    highlightsEn:
+      "Personal budget, saving and smart consumerism\nAI tools for managing money\nYoung entrepreneurship and hands-on simulations",
+    price: 0,
+    originalPrice: null,
+    priceUnit: "course",
+    badge: "60 שעות",
+    badgeEn: "60 hours",
+    audience: null,
+    audienceEn: null,
+    sortOrder: 15,
+    visible: true,
+  },
+
   // ─── Section 2: group & private lessons, pay per session ───
   {
     slug: "build-website-ai",
