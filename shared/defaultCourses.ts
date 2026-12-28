@@ -46,9 +46,9 @@ export const DEFAULT_COURSES: CatalogCourse[] = [
     descriptionEn:
       "The complete path to mastering Claude Code — the tool that lets anyone build apps, websites and automations with AI. Six hands-on sessions, from first install to a real project going live.",
     highlights:
-      "6 מפגשים חיים + הקלטות\nבונים פרויקט אמיתי שעולה לאוויר\nליווי בקבוצת תמיכה גם אחרי הקורס",
+      "6 מפגשים פרונטליים\nבונים פרויקט אמיתי שעולה לאוויר\nליווי בקבוצת תמיכה גם אחרי הקורס",
     highlightsEn:
-      "6 live sessions + recordings\nBuild a real project that goes live\nSupport group access after the course",
+      "6 in-person sessions\nBuild a real project that goes live\nSupport group access after the course",
     price: 2900,
     originalPrice: null,
     priceUnit: "course",
