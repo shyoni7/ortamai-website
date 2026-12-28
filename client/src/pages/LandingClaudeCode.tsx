@@ -19,7 +19,7 @@ import '@/styles/landing.css';
 const COHORT = {
   startDate: '11.1.2027',
   day: 'ימי שני',
-  hours: '17:00 עד 20:45',
+  hours: '17:00 עד 21:00',
   area: 'תל אביב',
   seats: 'כ-20',
   price: '2,900',
