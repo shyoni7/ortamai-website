@@ -451,9 +451,9 @@ export const DEFAULT_COURSES: CatalogCourse[] = [
     descriptionEn:
       "A private 1-on-1 lesson with a Claude Code expert: we work on your project, crack the method, and you leave with real progress and a work plan.",
     highlights:
-      "שיעור פרטי מותאם לפרויקט שלך\nעובדים על הקוד שלך בזמן אמת\nיוצאים עם תוכנית עבודה ברורה",
+      "אורך מפגש: שעה (60 דקות)\nשיעור פרטי מותאם לפרויקט שלך\nעובדים על הקוד שלך בזמן אמת\nיוצאים עם תוכנית עבודה ברורה",
     highlightsEn:
-      "A private lesson built around your project\nWe work on your code in real time\nLeave with a clear work plan",
+      "Session duration: 60 minutes\nA private lesson built around your project\nWe work on your code in real time\nLeave with a clear work plan",
     price: 550,
     originalPrice: null,
     priceUnit: "lesson",
@@ -502,9 +502,9 @@ export const DEFAULT_COURSES: CatalogCourse[] = [
     descriptionEn:
       "A private 1-on-1 lesson introducing the world of AI: get to know the main tools, learn to write good prompts, and practice on your own everyday tasks. No technical background needed.",
     highlights:
-      "שיעור פרטי בקצב שלך\nבלי רקע טכני, מתחילים מאפס\nתרגול על משימות מהיום-יום שלך",
+      "אורך מפגש: שעה (60 דקות)\nשיעור פרטי בקצב שלך\nבלי רקע טכני, מתחילים מאפס\nתרגול על משימות מהיום-יום שלך",
     highlightsEn:
-      "A private lesson at your own pace\nNo technical background, starting from zero\nPractice on your own everyday tasks",
+      "Session duration: 60 minutes\nA private lesson at your own pace\nNo technical background, starting from zero\nPractice on your own everyday tasks",
     price: 550,
     originalPrice: null,
     priceUnit: "lesson",
